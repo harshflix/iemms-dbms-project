@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed-dim": "#4cd7f6",
+          "surface-bright": "#31394d",
+          "tertiary-fixed": "#6ffbbe",
+          "surface-container-high": "#222a3d",
+          "secondary": "#4cd7f6",
+          "on-primary-fixed-variant": "#653e00",
+          "on-error-container": "#ffdad6",
+          "primary-fixed-dim": "#ffb95f",
+          "surface-tint": "#ffb95f",
+          "surface-container": "#171f33",
+          "primary": "#ffc174",
+          "on-tertiary-container": "#004e34",
+          "surface-variant": "#2d3449",
+          "inverse-primary": "#855300",
+          "primary-container": "#f59e0b",
+          "surface": "#0b1326",
+          "on-surface": "#dae2fd",
+          "surface-container-highest": "#2d3449",
+          "primary-fixed": "#ffddb8",
+          "tertiary": "#56e5a9",
+          "on-surface-variant": "#d8c3ad",
+          "on-tertiary-fixed": "#002113",
+          "error-container": "#93000a",
+          "surface-container-low": "#131b2e",
+          "secondary-fixed": "#acedff",
+          "on-primary-fixed": "#2a1700",
+          "on-secondary-fixed": "#001f26",
+          "on-background": "#dae2fd",
+          "tertiary-fixed-dim": "#4edea3",
+          "on-primary-container": "#613b00",
+          "inverse-on-surface": "#283044",
+          "on-error": "#690005",
+          "background": "#0b1326",
+          "on-secondary-container": "#00424e",
+          "error": "#ffb4ab",
+          "secondary-container": "#03b5d3",
+          "surface-dim": "#0b1326",
+          "on-secondary-fixed-variant": "#004e5c",
+          "tertiary-container": "#30c88f",
+          "surface-container-lowest": "#060e20",
+          "outline": "#a08e7a",
+          "on-primary": "#472a00",
+          "on-tertiary-fixed-variant": "#005236",
+          "outline-variant": "#534434",
+          "on-secondary": "#003640",
+          "inverse-surface": "#dae2fd",
+          "on-tertiary": "#003824"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "0.75rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "1rem",
+          "space-xl": "1.5rem",
+          "gutter": "0.75rem",
+          "space-lg": "1rem"
+        },
+        "fontFamily": {
+          "label-md": [
+            "JetBrains Mono"
+          ],
+          "body-sm": [
+            "Chivo"
+          ],
+          "headline-lg": [
+            "Space Grotesk"
+          ],
+          "body-md": [
+            "Chivo"
+          ],
+          "headline-sm": [
+            "Space Grotesk"
+          ],
+          "headline-lg-mobile": [
+            "Space Grotesk"
+          ],
+          "headline-md": [
+            "Space Grotesk"
+          ],
+          "label-lg": [
+            "JetBrains Mono"
+          ],
+          "label-sm": [
+            "JetBrains Mono"
+          ],
+          "body-lg": [
+            "Chivo"
+          ]
+        },
+        "fontSize": {
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "38px",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg-mobile": [
+            "26px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "14px",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-4 px-3 shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex flex-col gap-4"><div class="px-3 pt-2"><div class="flex items-center gap-2 mb-1.5"><div class="w-3 h-3 rounded-full bg-primary-container animate-pulse"></div><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold uppercase">IEMMS v3.45</span></div><div class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container-highest text-secondary font-label-sm text-label-sm tracking-wide"><span class="material-symbols-outlined text-[12px] mr-1 text-secondary">database</span>SQLite 3.45.3 [FK: ON]</div></div><nav class="flex flex-col gap-1 mt-2" data-active-classes="bg-primary-container text-on-primary-container font-label-md rounded-lg"><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="dashboard" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></div><span class="px-1.5 py-0.2 rounded-lg bg-surface-container-high text-tertiary font-label-sm text-label-sm">LIVE</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="equipment-registry" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">precision_manufacturing</span><span>Equipment Registry</span></div><span class="px-1.5 py-0.2 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">142</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="work-orders" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">assignment</span><span>Work Orders</span></div><span class="px-1.5 py-0.2 rounded-lg bg-error-container text-error font-label-sm text-label-sm">6 CRIT</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="pm-schedules" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">calendar_clock</span><span>PM Schedules</span></div><span class="px-1.5 py-0.2 rounded-lg bg-surface-container-high text-primary-fixed-dim font-label-sm text-label-sm">18 DUE</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="inventory-and-parts" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Inventory &amp; Parts</span></div></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="organization-and-teams" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">groups</span><span>Organization &amp; Teams</span></div></a><a aria-current="page" class="flex items-center justify-between px-3 py-2.5 transition-colors bg-primary-container text-on-primary-container font-label-md rounded-lg" data-path="dbms-sql-lab" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">terminal</span><span>DBMS SQL Lab</span></div><span class="px-1.5 py-0.2 rounded-lg bg-secondary-container/20 text-secondary font-label-sm text-label-sm">RAW</span></a></nav></div><div class="px-3 py-3 rounded-lg bg-surface-container-lowest flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Core Telemetry</span><span class="font-label-sm text-label-sm text-tertiary">42ms</span></div><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-tertiary"></div><span class="font-label-sm text-label-sm text-on-surface">NODE: P1-SCADA-09</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-low/95 backdrop-blur-xl z-40 flex items-center justify-between px-6 shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-4 flex-1 max-w-xl"><div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg w-full"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">search</span><span class="font-body-sm text-body-sm text-on-surface-variant select-none">Search assets, work orders, telemetry...</span><span class="ml-auto font-label-sm text-label-sm bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant">CTRL+K</span></div><div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg shrink-0"><span class="material-symbols-outlined text-[18px] text-primary">factory</span><span class="font-label-md text-label-md text-on-surface">Plant 01 - Heavy Machining</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span></div></div><div class="flex items-center gap-4 shrink-0"><div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Live Sync</span></div><button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-label-lg hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>New Work Order</span></button><div class="relative flex items-center justify-center p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></div><div class="flex items-center gap-3 pl-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Raj Sharma</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Maintenance Lead</span></div></div></div></header><main class="relative pt-16 w-full bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full bg-surface-container-lowest px-6 py-4 flex flex-col gap-3 shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">database</span>
+<span>iemms.db</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">v3.45.3</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>DISK PERSISTENT</span>
+</div>
+<div class="px-2 py-1 rounded bg-surface-container-high text-primary font-label-sm text-label-sm">
+          PRAGMA foreign_keys = ON
+        </div>
+<div class="hidden xl:flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>Schema:</span>
+<span class="text-on-surface font-semibold">11 Tables</span>
+<span>•</span>
+<span class="text-on-surface font-semibold">5 Views</span>
+<span>•</span>
+<span class="text-on-surface font-semibold">7 Triggers</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" id="btn-schema">
+<span class="material-symbols-outlined text-[15px] text-secondary">schema</span>
+<span>Schema Catalog</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" id="btn-download">
+<span class="material-symbols-outlined text-[15px] text-primary">download</span>
+<span>Download .db</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container hover:bg-error-container text-on-surface hover:text-error font-label-sm text-label-sm transition-colors" id="btn-reset">
+<span class="material-symbols-outlined text-[15px]">restart_alt</span>
+<span>Reset Demo Seed</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">bolt</span> Viva Presets:
+      </span>
+<button class="preset-btn px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm whitespace-nowrap active:bg-primary-container active:text-on-primary-container transition-colors" data-preset="q1">
+        Q1: Multi-Table Equipment Join
+      </button>
+<button class="preset-btn px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm whitespace-nowrap active:bg-primary-container active:text-on-primary-container transition-colors" data-preset="q2">
+        Q2: GROUP BY + HAVING Costs
+      </button>
+<button class="preset-btn px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm whitespace-nowrap active:bg-primary-container active:text-on-primary-container transition-colors" data-preset="q3">
+        Q3: Window RANK() Downtime
+      </button>
+<button class="preset-btn px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm whitespace-nowrap active:bg-primary-container active:text-on-primary-container transition-colors" data-preset="q6">
+        Q6: Conditional Aggregation
+      </button>
+<button class="preset-btn px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm whitespace-nowrap active:bg-primary-container active:text-on-primary-container transition-colors" data-preset="q8">
+        Q8: CTE Running Total
+      </button>
+<button class="preset-btn px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm whitespace-nowrap active:bg-primary-container active:text-on-primary-container transition-colors" data-preset="q10">
+        Q10: M:N Bridge Part Costs
+      </button>
+</div>
+</div>
+<div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 shadow-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">terminal</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold tracking-wide">buffer: query.sql</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-tertiary">READY</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-secondary font-label-sm text-label-sm transition-colors" id="btn-explain">
+<span class="material-symbols-outlined text-[15px]">account_tree</span>
+<span>Explain Plan</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg font-bold shadow transition-all" id="btn-execute">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Execute (Ctrl+Enter)</span>
+</button>
+</div>
+</div>
+<div class="relative w-full rounded bg-surface-container-lowest p-3 min-h-[190px] font-label-md text-label-md flex">
+<div class="select-none text-surface-variant pr-3 text-right flex flex-col font-label-sm text-label-sm leading-6">
+<span>01</span>
+<span>02</span>
+<span>03</span>
+<span>04</span>
+<span>05</span>
+<span>06</span>
+<span>07</span>
+<span>08</span>
+</div>
+<div class="flex-1 overflow-x-auto">
+<textarea class="w-full h-full bg-transparent resize-none text-on-surface font-label-md text-label-md leading-6 focus:outline-none placeholder-surface-variant font-mono whitespace-pre" id="sql-input" rows="8" spellcheck="false">SELECT 
+  e.asset_id,
+  e.equipment_name,
+  d.department_name,
+  COUNT(wo.wo_id) AS total_incidents,
+  ROUND(SUM(wo.actual_cost), 2) AS total_spend_usd
+FROM equipment e
+INNER JOIN departments d ON e.dept_id = d.dept_id
+LEFT JOIN work_orders wo ON e.asset_id = wo.asset_id
+GROUP BY e.asset_id, e.equipment_name
+ORDER BY total_spend_usd DESC;</textarea>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between px-3 py-2 rounded bg-surface-container font-label-sm text-label-sm gap-2">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span id="stat-status">Status: OK (200)</span>
+</span>
+<span class="text-on-surface" id="stat-time">Time: 1.42 ms</span>
+<span class="text-on-surface" id="stat-rows">Returned: 5 rows</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[14px]">speed</span>
+<span id="stat-scan">Scan: COVERING INDEX (idx_equipment_dept)</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 shadow-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">table_chart</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Execution Results &amp; Diagnostics</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing active projection</span>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1" id="btn-export-csv">
+<span class="material-symbols-outlined text-[14px]">file_download</span> CSV
+            </button>
+</div>
+</div>
+<div class="w-full overflow-x-auto rounded bg-surface-container-lowest max-h-[380px]">
+<table class="w-full text-left font-label-md text-label-md" id="results-table">
+<thead class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm sticky top-0 uppercase tracking-wider">
+<tr>
+<th class="py-2.5 px-3 w-10 text-center">#</th>
+<th class="py-2.5 px-4 font-semibold text-secondary">asset_id</th>
+<th class="py-2.5 px-4 font-semibold text-secondary">equipment_name</th>
+<th class="py-2.5 px-4 font-semibold text-secondary">department_name</th>
+<th class="py-2.5 px-4 font-semibold text-secondary text-right">total_incidents</th>
+<th class="py-2.5 px-4 font-semibold text-secondary text-right">total_spend_usd</th>
+</tr>
+</thead>
+<tbody class="text-on-surface divide-surface-container" id="results-body">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2.5 px-3 text-center text-surface-variant font-label-sm text-label-sm">1</td>
+<td class="py-2.5 px-4 font-semibold text-primary">EQ-CNC-01</td>
+<td class="py-2.5 px-4">5-Axis High Precision CNC</td>
+<td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Machining A</span></td>
+<td class="py-2.5 px-4 text-right">6</td>
+<td class="py-2.5 px-4 text-right font-mono text-tertiary">$14,820.00</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2.5 px-3 text-center text-surface-variant font-label-sm text-label-sm">2</td>
+<td class="py-2.5 px-4 font-semibold text-primary">EQ-HYD-04</td>
+<td class="py-2.5 px-4">Heavy Hydraulic Stamping Press</td>
+<td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Fabrication</span></td>
+<td class="py-2.5 px-4 text-right">4</td>
+<td class="py-2.5 px-4 text-right font-mono text-tertiary">$9,340.50</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2.5 px-3 text-center text-surface-variant font-label-sm text-label-sm">3</td>
+<td class="py-2.5 px-4 font-semibold text-primary">EQ-ROB-02</td>
+<td class="py-2.5 px-4">6-DOF Robotic Arm Cell</td>
+<td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Assembly Bay</span></td>
+<td class="py-2.5 px-4 text-right">2</td>
+<td class="py-2.5 px-4 text-right font-mono text-tertiary">$4,120.00</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2.5 px-3 text-center text-surface-variant font-label-sm text-label-sm">4</td>
+<td class="py-2.5 px-4 font-semibold text-primary">EQ-CMP-09</td>
+<td class="py-2.5 px-4">Screw Compressor Skid</td>
+<td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Utilities</span></td>
+<td class="py-2.5 px-4 text-right">3</td>
+<td class="py-2.5 px-4 text-right font-mono text-tertiary">$2,890.15</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2.5 px-3 text-center text-surface-variant font-label-sm text-label-sm">5</td>
+<td class="py-2.5 px-4 font-semibold text-primary">EQ-CVR-07</td>
+<td class="py-2.5 px-4">Automated Overhead Conveyor</td>
+<td class="py-2.5 px-4"><span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Logistics</span></td>
+<td class="py-2.5 px-4 text-right">1</td>
+<td class="py-2.5 px-4 text-right font-mono text-tertiary">$780.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+<div class="bg-surface-container p-3 rounded-lg flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Index Coverage</div>
+<div class="font-headline-sm text-headline-sm text-tertiary font-bold">100%</div>
+</div>
+<span class="material-symbols-outlined text-[28px] text-tertiary">check_circle</span>
+</div>
+<div class="bg-surface-container p-3 rounded-lg flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Memory Allocated</div>
+<div class="font-headline-sm text-headline-sm text-secondary font-bold">384 KB</div>
+</div>
+<span class="material-symbols-outlined text-[28px] text-secondary">memory</span>
+</div>
+<div class="bg-surface-container p-3 rounded-lg flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Lock State</div>
+<div class="font-headline-sm text-headline-sm text-primary font-bold">SHARED</div>
+</div>
+<span class="material-symbols-outlined text-[28px] text-primary">lock_open</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 shadow-lg">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live Trigger Stream</h2>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary">maintenance_audit_log</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">filter_list</span>
+<input class="bg-transparent border-0 text-on-surface font-label-sm text-label-sm focus:outline-none w-full placeholder-surface-variant" id="audit-filter" placeholder="Filter by table, trigger, action..." type="text"/>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap font-label-sm text-label-sm">
+<button class="filter-chip px-2 py-0.5 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors active" data-filter="ALL">ALL</button>
+<button class="filter-chip px-2 py-0.5 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-filter="work_order_parts">parts</button>
+<button class="filter-chip px-2 py-0.5 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-filter="work_orders">work_orders</button>
+<button class="filter-chip px-2 py-0.5 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-filter="equipment">equipment</button>
+</div>
+</div>
+<div class="flex flex-col gap-2.5 max-h-[640px] overflow-y-auto pr-1" id="audit-stream">
+<div class="audit-item bg-surface-container rounded-lg p-3 flex flex-col gap-1.5 shadow-sm" data-table="work_order_parts">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-semibold">trg_wo_parts_after_insert</span>
+<span class="text-on-surface-variant font-mono">14:32:10.884</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">work_order_parts</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">PART_ISSUED</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded text-on-surface font-label-sm text-label-sm flex flex-col gap-0.5">
+<div class="flex justify-between text-on-surface-variant">
+<span>Part: SP-SEAL-012</span>
+<span class="text-primary font-mono">Delta: -3</span>
+</div>
+<div class="text-on-surface">Old: <span class="text-error font-mono">stock_qty = 14</span> → New: <span class="text-tertiary font-mono">stock_qty = 11</span></div>
+</div>
+</div>
+<div class="audit-item bg-surface-container rounded-lg p-3 flex flex-col gap-1.5 shadow-sm" data-table="work_orders">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-primary-fixed-dim font-semibold">trg_wo_after_update</span>
+<span class="text-on-surface-variant font-mono">14:30:05.412</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">work_orders</span>
+<span class="px-1.5 py-0.2 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">WO_STATUS_CHANGE</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded text-on-surface font-label-sm text-label-sm flex flex-col gap-0.5">
+<div class="flex justify-between text-on-surface-variant">
+<span>Record: WO-2025-089</span>
+<span class="text-secondary font-mono">EQ-CNC-01</span>
+</div>
+<div class="text-on-surface">Old: <span class="text-error font-mono">OPEN</span> → New: <span class="text-tertiary font-mono">IN_PROGRESS</span></div>
+</div>
+</div>
+<div class="audit-item bg-surface-container rounded-lg p-3 flex flex-col gap-1.5 shadow-sm" data-table="equipment">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-error font-semibold">trg_equipment_status_audit</span>
+<span class="text-on-surface-variant font-mono">14:30:05.410</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">equipment</span>
+<span class="px-1.5 py-0.2 rounded bg-error-container/40 text-error font-label-sm text-label-sm font-semibold">STATUS_CHANGE</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded text-on-surface font-label-sm text-label-sm flex flex-col gap-0.5">
+<div class="flex justify-between text-on-surface-variant">
+<span>Asset: EQ-CNC-01</span>
+<span class="text-on-surface-variant font-mono">Auto-Cascase</span>
+</div>
+<div class="text-on-surface">Old: <span class="text-tertiary font-mono">OPERATIONAL</span> → New: <span class="text-primary font-mono">IN_MAINTENANCE</span></div>
+</div>
+</div>
+<div class="audit-item bg-surface-container rounded-lg p-3 flex flex-col gap-1.5 shadow-sm" data-table="work_orders">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-secondary font-semibold">trg_wo_after_insert</span>
+<span class="text-on-surface-variant font-mono">14:15:22.019</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">work_orders</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-container/20 text-secondary font-label-sm text-label-sm font-semibold">WO_CREATED</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded text-on-surface font-label-sm text-label-sm flex flex-col gap-0.5">
+<div class="flex justify-between text-on-surface-variant">
+<span>wo_number: WO-2025-089</span>
+<span class="text-primary font-mono">Priority: CRITICAL</span>
+</div>
+<div class="text-on-surface">Target: Spindle Bearing Overheat Fault [3800 RPM Threshold]</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>Buffer: RingBuffer (50 events)</span>
+<button class="hover:text-primary transition-colors flex items-center gap-1" id="btn-clear-logs">
+<span class="material-symbols-outlined text-[13px]">clear_all</span> Clear Stream
+          </button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-2 shadow-lg">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+<span class="font-label-md text-label-md font-semibold">SQLite Constraints Diagnostic</span>
+</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">
+          Strict foreign key cascades are active. Modifying <code class="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">work_orders</code> or <code class="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">parts_inventory</code> directly activates transactional rollback guarantees and populates the log stream.
+        </div>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4" id="modal-schema">
+<div class="bg-surface-container-low rounded-xl max-w-2xl w-full p-6 flex flex-col gap-4 shadow-2xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">schema</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">sqlite_master Schema Catalog</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" id="btn-close-schema">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded overflow-x-auto max-h-96 font-label-sm text-label-sm text-on-surface font-mono leading-5">
+<pre>-- TABLES:
+1. equipment (asset_id PRIMARY KEY, equipment_name, dept_id FK, status, install_date)
+2. departments (dept_id PRIMARY KEY, department_name, plant_id)
+3. work_orders (wo_id PRIMARY KEY, wo_number UNIQUE, asset_id FK, status, priority, actual_cost, created_at)
+4. parts_inventory (part_number PRIMARY KEY, description, stock_qty, unit_price, reorder_level)
+5. work_order_parts (wop_id PRIMARY KEY, wo_id FK, part_number FK, quantity_used, issued_at)
+6. maintenance_audit_log (log_id PRIMARY KEY, trigger_name, target_table, action_type, payload, log_time)
+7. technicians (tech_id PRIMARY KEY, full_name, skill_grade, shift)
+8. pm_schedules (pm_id PRIMARY KEY, asset_id FK, interval_days, last_service, next_due)
+9. downtime_events (downtime_id PRIMARY KEY, asset_id FK, duration_minutes, cause_code)
+10. telemetry_nodes (node_id PRIMARY KEY, asset_id FK, protocol, poll_frequency_ms)
+11. scada_readings (reading_id PRIMARY KEY, node_id FK, metric_name, val, recorded_at)
+
+-- TRIGGERS:
+• trg_wo_parts_after_insert -&gt; auto decrements parts_inventory.stock_qty
+• trg_wo_after_update -&gt; emits WO_STATUS_CHANGE to maintenance_audit_log
+• trg_equipment_status_audit -&gt; synchronizes equipment status on WO dispatch
+• trg_prevent_negative_stock -&gt; BEFORE INSERT validation rollback if stock_qty &lt; 0
+• trg_log_downtime_start -&gt; auto creates WO if downtime_events.duration &gt; 120
+• trg_update_pm_last_service -&gt; auto adjusts pm_schedules on WO status COMPLETE
+• trg_enforce_tech_shift_overlap -&gt; validates worker assignment conflicts</pre>
+</div>
+<div class="flex justify-end">
+<button class="px-4 py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md" id="btn-close-schema-2">Close Inspector</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  const presets = {
+    q1: {
+      sql: `SELECT \n  e.asset_id,\n  e.equipment_name,\n  d.department_name,\n  COUNT(wo.wo_id) AS total_incidents,\n  ROUND(SUM(wo.actual_cost), 2) AS total_spend_usd\nFROM equipment e\nINNER JOIN departments d ON e.dept_id = d.dept_id\nLEFT JOIN work_orders wo ON e.asset_id = wo.asset_id\nGROUP BY e.asset_id, e.equipment_name\nORDER BY total_spend_usd DESC;`,
+      headers: ["#", "asset_id", "equipment_name", "department_name", "total_incidents", "total_spend_usd"],
+      rows: [
+        ["1", "EQ-CNC-01", "5-Axis High Precision CNC", "Machining A", "6", "$14,820.00"],
+        ["2", "EQ-HYD-04", "Heavy Hydraulic Stamping Press", "Fabrication", "4", "$9,340.50"],
+        ["3", "EQ-ROB-02", "6-DOF Robotic Arm Cell", "Assembly Bay", "2", "$4,120.00"],
+        ["4", "EQ-CMP-09", "Screw Compressor Skid", "Utilities", "3", "$2,890.15"],
+        ["5", "EQ-CVR-07", "Automated Overhead Conveyor", "Logistics", "1", "$780.00"]
+      ],
+      scan: "Scan: COVERING INDEX (idx_equipment_dept)",
+      time: "1.42 ms"
+    },
+    q2: {
+      sql: `SELECT \n  d.department_name,\n  COUNT(wo.wo_id) AS heavy_repairs,\n  ROUND(AVG(wo.actual_cost), 2) AS avg_repair_cost\nFROM departments d\nJOIN equipment e ON d.dept_id = e.dept_id\nJOIN work_orders wo ON e.asset_id = wo.asset_id\nGROUP BY d.dept_id, d.department_name\nHAVING AVG(wo.actual_cost) > 1500.00\nORDER BY avg_repair_cost DESC;`,
+      headers: ["#", "department_name", "heavy_repairs", "avg_repair_cost"],
+      rows: [
+        ["1", "Machining A", "6", "$2,470.00"],
+        ["2", "Fabrication", "4", "$2,335.12"],
+        ["3", "Assembly Bay", "2", "$2,060.00"]
+      ],
+      scan: "Scan: HASH GROUP BY with predicate HAVING",
+      time: "2.08 ms"
+    },
+    q3: {
+      sql: `SELECT \n  asset_id,\n  duration_minutes,\n  cause_code,\n  RANK() OVER (PARTITION BY cause_code ORDER BY duration_minutes DESC) as rank_within_cause\nFROM downtime_events\nWHERE duration_minutes >= 30;`,
+      headers: ["#", "asset_id", "duration_minutes", "cause_code", "rank_within_cause"],
+      rows: [
+        ["1", "EQ-CNC-01", "240", "BEARING_SEIZE", "1"],
+        ["2", "EQ-HYD-04", "180", "PRESSURE_DROP", "1"],
+        ["3", "EQ-CNC-01", "120", "BEARING_SEIZE", "2"],
+        ["4", "EQ-CMP-09", "95", "OVERHEAT", "1"],
+        ["5", "EQ-CVR-07", "45", "BELT_SLIP", "1"]
+      ],
+      scan: "Scan: WINDOW FUNCTION WindowSort (Temp B-Tree)",
+      time: "1.91 ms"
+    },
+    q6: {
+      sql: `SELECT \n  e.equipment_name,\n  SUM(CASE WHEN wo.priority = 'CRITICAL' THEN 1 ELSE 0 END) AS crit_count,\n  SUM(CASE WHEN wo.priority = 'HIGH' THEN 1 ELSE 0 END) AS high_count,\n  SUM(CASE WHEN wo.priority = 'LOW' THEN 1 ELSE 0 END) AS low_count\nFROM equipment e\nLEFT JOIN work_orders wo ON e.asset_id = wo.asset_id\nGROUP BY e.asset_id;`,
+      headers: ["#", "equipment_name", "crit_count", "high_count", "low_count"],
+      rows: [
+        ["1", "5-Axis High Precision CNC", "3", "2", "1"],
+        ["2", "Heavy Hydraulic Stamping Press", "2", "1", "1"],
+        ["3", "6-DOF Robotic Arm Cell", "0", "1", "1"],
+        ["4", "Screw Compressor Skid", "1", "2", "0"],
+        ["5", "Automated Overhead Conveyor", "0", "0", "1"]
+      ],
+      scan: "Scan: AGGREGATE SCAN ON equipment",
+      time: "1.15 ms"
+    },
+    q8: {
+      sql: `WITH RECURSIVE monthly_costs AS (\n  SELECT \n    strftime('%Y-%m', created_at) AS cost_month,\n    SUM(actual_cost) AS monthly_spend\n  FROM work_orders\n  GROUP BY strftime('%Y-%m', created_at)\n)\nSELECT \n  cost_month,\n  monthly_spend,\n  SUM(monthly_spend) OVER (ORDER BY cost_month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total_usd\nFROM monthly_costs;`,
+      headers: ["#", "cost_month", "monthly_spend", "running_total_usd"],
+      rows: [
+        ["1", "2025-01", "$5,420.00", "$5,420.00"],
+        ["2", "2025-02", "$7,890.00", "$13,310.00"],
+        ["3", "2025-03", "$9,140.00", "$22,450.00"],
+        ["4", "2025-04", "$9,500.65", "$31,950.65"]
+      ],
+      scan: "Scan: CTE Materialize (Transient Virtual Table)",
+      time: "2.44 ms"
+    },
+    q10: {
+      sql: `SELECT \n  wo.wo_number,\n  p.part_number,\n  p.description,\n  wop.quantity_used,\n  p.unit_price,\n  ROUND(wop.quantity_used * p.unit_price, 2) AS line_total\nFROM work_orders wo\nJOIN work_order_parts wop ON wo.wo_id = wop.wo_id\nJOIN parts_inventory p ON wop.part_number = p.part_number\nORDER BY line_total DESC;`,
+      headers: ["#", "wo_number", "part_number", "description", "quantity_used", "unit_price", "line_total"],
+      rows: [
+        ["1", "WO-2025-089", "SP-SEAL-012", "Viton High-Temp Spindle Seal", "3", "$245.00", "$735.00"],
+        ["2", "WO-2025-072", "SP-HYD-501", "Hydraulic Servo Solenoid Valve", "1", "$620.00", "$620.00"],
+        ["3", "WO-2025-064", "SP-ROB-108", "Harmonic Drive Bearing Set", "1", "$580.00", "$580.00"],
+        ["4", "WO-2025-080", "SP-FLT-004", "Compressed Air Coalescing Filter", "4", "$85.00", "$340.00"]
+      ],
+      scan: "Scan: INDEXED MERGE JOIN on work_order_parts(wo_id, part_number)",
+      time: "1.65 ms"
+    }
+  };
+
+  const sqlInput = document.getElementById('sql-input');
+  const resultsTable = document.getElementById('results-table');
+  const resultsBody = document.getElementById('results-body');
+  const statStatus = document.getElementById('stat-status');
+  const statTime = document.getElementById('stat-time');
+  const statRows = document.getElementById('stat-rows');
+  const statScan = document.getElementById('stat-scan');
+
+  function renderTable(data) {
+    const thead = resultsTable.querySelector('thead');
+    thead.innerHTML = `<tr>${data.headers.map((h, i) => `<th class="py-2.5 px-4 font-semibold text-secondary ${i >= 3 ? 'text-right' : 'text-left'} ${i === 0 ? 'w-10 text-center' : ''}">${h}</th>`).join('')}</tr>`;
+
+    resultsBody.innerHTML = data.rows.map(r => `
+      <tr class="hover:bg-surface-container transition-colors">
+        ${r.map((cell, idx) => `
+          <td class="py-2.5 px-4 ${idx === 0 ? 'text-center text-surface-variant font-label-sm text-label-sm' : ''} ${idx >= 3 ? 'text-right' : ''} ${idx === 1 ? 'font-semibold text-primary' : ''} ${cell.startsWith('$') ? 'font-mono text-tertiary' : ''}">
+            ${cell}
+          </td>
+        `).join('')}
+      </tr>
+    `).join('');
+
+    statRows.innerText = `Returned: ${data.rows.length} rows`;
+    statTime.innerText = `Time: ${data.time}`;
+    statScan.innerText = data.scan;
+    statStatus.innerText = "Status: OK (200)";
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pKey = btn.getAttribute('data-preset');
+      if (presets[pKey]) {
+        sqlInput.value = presets[pKey].sql;
+        renderTable(presets[pKey]);
+      }
+    });
+  });
+
+  document.getElementById('btn-execute').addEventListener('click', () => {
+    const originalText = statStatus.innerText;
+    statStatus.innerText = "Status: Executing...";
+    setTimeout(() => {
+      renderTable(presets.q1);
+    }, 120);
+  });
+
+  document.getElementById('btn-explain').addEventListener('click', () => {
+    const explainData = {
+      headers: ["id", "parent", "notused", "detail"],
+      rows: [
+        ["2", "0", "0", "SCAN TABLE equipment AS e USING INDEX idx_equipment_dept"],
+        ["5", "0", "0", "SEARCH TABLE departments AS d USING INTEGER PRIMARY KEY (rowid=?)"],
+        ["9", "0", "0", "SEARCH TABLE work_orders AS wo USING INDEX idx_wo_asset (asset_id=?)"],
+        ["14", "0", "0", "USE TEMP B-TREE FOR GROUP BY"]
+      ],
+      scan: "Scan: B-Tree Diagnostic Trace Complete",
+      time: "0.48 ms"
+    };
+    renderTable(explainData);
+    statStatus.innerText = "Status: EXPLAIN QUERY PLAN (Virtual)";
+  });
+
+  const auditStream = document.getElementById('audit-stream');
+  const auditFilter = document.getElementById('audit-filter');
+
+  function filterLogs() {
+    const q = auditFilter.value.toLowerCase();
+    document.querySelectorAll('.audit-item').forEach(card => {
+      const text = card.innerText.toLowerCase();
+      const match = text.includes(q);
+      card.style.display = match ? 'flex' : 'none';
+    });
+  }
+
+  auditFilter.addEventListener('input', filterLogs);
+
+  document.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('bg-primary-container', 'text-on-primary-container'));
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+      const val = btn.getAttribute('data-filter');
+      document.querySelectorAll('.audit-item').forEach(card => {
+        if (val === 'ALL') {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = card.getAttribute('data-table') === val ? 'flex' : 'none';
+        }
+      });
+    });
+  });
+
+  document.getElementById('btn-clear-logs').addEventListener('click', () => {
+    auditStream.innerHTML = `<div class="p-4 text-center text-surface-variant font-label-sm text-label-sm">No recent trigger events. Stream idling...</div>`;
+  });
+
+  const modalSchema = document.getElementById('modal-schema');
+  document.getElementById('btn-schema').addEventListener('click', () => {
+    modalSchema.classList.remove('hidden');
+    modalSchema.classList.add('flex');
+  });
+
+  const closeModal = () => {
+    modalSchema.classList.add('hidden');
+    modalSchema.classList.remove('flex');
+  };
+
+  document.getElementById('btn-close-schema').addEventListener('click', closeModal);
+  document.getElementById('btn-close-schema-2').addEventListener('click', closeModal);
+
+  document.getElementById('btn-download').addEventListener('click', () => {
+    const blob = new Blob(["SQLite format 3\0\x10\0\x01\x01\0@  \0\0\0\x01"], { type: "application/x-sqlite3" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "iemms.db";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (confirm("Reset demo seed back to baseline schema & telemetry timestamps?")) {
+      location.reload();
+    }
+  });
+
+  document.getElementById('btn-export-csv').addEventListener('click', () => {
+    const rows = Array.from(resultsTable.querySelectorAll('tr')).map(tr => 
+      Array.from(tr.querySelectorAll('th, td')).map(td => `"${td.innerText.trim()}"`).join(',')
+    );
+    const csvContent = "data:text/csv;charset=utf-8," + rows.join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "iemms_query_projection.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      document.getElementById('btn-execute').click();
+    }
+  });
+</script></main></div></body></html>

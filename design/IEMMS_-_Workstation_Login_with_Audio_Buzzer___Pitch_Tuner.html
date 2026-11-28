@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+@keyframes audio-wave-anim { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+.wave-bar-active { animation: audio-wave-anim 0.5s ease-in-out infinite alternate; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #4cd7f6;
+  border: 1px solid #003640;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(76, 215, 246, 0.4);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #4cd7f6;
+  border: 1px solid #003640;
+  cursor: pointer;
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#d8c3ad","surface-tint":"#ffb95f","tertiary-fixed-dim":"#4edea3","outline":"#a08e7a","on-primary":"#472a00","surface-bright":"#31394d","surface-container-highest":"#2d3449","on-error-container":"#ffdad6","on-primary-container":"#613b00","on-secondary-fixed":"#001f26","secondary-fixed-dim":"#4cd7f6","inverse-primary":"#855300","error":"#ffb4ab","on-tertiary-fixed":"#002113","on-secondary-fixed-variant":"#004e5c","surface-container-high":"#222a3d","on-tertiary":"#003824","error-container":"#93000a","on-secondary-container":"#00424e","secondary-fixed":"#acedff","tertiary-fixed":"#6ffbbe","primary":"#ffc174","primary-fixed-dim":"#ffb95f","surface-container-lowest":"#060e20","primary-fixed":"#ffddb8","surface-container":"#171f33","surface-container-low":"#131b2e","inverse-surface":"#dae2fd","surface":"#0b1326","primary-container":"#f59e0b","outline-variant":"#534434","tertiary":"#56e5a9","secondary-container":"#03b5d3","on-error":"#690005","tertiary-container":"#30c88f","on-background":"#dae2fd","on-secondary":"#003640","surface-dim":"#0b1326","on-surface":"#dae2fd","background":"#0b1326","inverse-on-surface":"#283044","on-tertiary-container":"#004e34","on-primary-fixed-variant":"#653e00","on-primary-fixed":"#2a1700","secondary":"#4cd7f6","on-tertiary-fixed-variant":"#005236","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-xs":"0.25rem","gutter":"0.75rem","space-md":"0.75rem","space-xl":"1.5rem","space-lg":"1rem","margin":"1rem","space-sm":"0.5rem"},fontFamily:{"headline-sm":["Space Grotesk"],"body-md":["Chivo"],"headline-lg-mobile":["Space Grotesk"],"label-sm":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"label-lg":["JetBrains Mono"],"body-sm":["Chivo"],"body-lg":["Chivo"],"headline-md":["Space Grotesk"],"label-md":["JetBrains Mono"]},fontSize:{"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["26px",{"lineHeight":"32px","fontWeight":"700"}],"label-sm":["10px",{"lineHeight":"14px","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"38px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"18px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><main class="w-full min-h-screen bg-surface flex flex-col justify-center items-center p-margin"><div class="flex flex-col w-full">
+<!-- INDUSTRIAL TELEMETRY TOP BAR -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant/20 px-space-lg py-space-sm mb-space-lg shadow-sm">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center space-x-space-md">
+<div class="flex items-center space-x-space-xs">
+<div class="p-1.5 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-headline-sm" style="font-variation-settings: 'FILL' 1;">factory</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-wider font-bold">IEMMS</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-primary-container text-on-primary-fixed font-bold">v3.45</span>
+</div>
+<span class="text-[11px] font-body-sm text-on-surface-variant hidden sm:inline">Industrial Equipment &amp; Maintenance Management System</span>
+</div>
+</div>
+<div class="hidden md:flex items-center space-x-1.5 text-label-sm font-label-sm text-tertiary bg-surface-container-low px-space-sm py-1 rounded border border-outline-variant/20">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>System Operational • SQLite 3.45</span>
+</div>
+</div>
+<div class="flex items-center space-x-space-sm font-label-sm text-label-sm">
+<!-- Audio Synthesizer Tuner Button -->
+<button class="flex items-center space-x-1 text-secondary bg-surface-container-low hover:bg-surface-container border border-secondary/30 hover:border-secondary px-space-sm py-1 rounded transition-all cursor-pointer group shadow-sm" id="btn-open-audio-config-top" onclick="openAudioConfigModal()" title="Tone &amp; Buzzer Synthesizer Configuration" type="button">
+<span class="material-symbols-outlined text-body-sm text-secondary group-hover:rotate-45 transition-transform">tune</span>
+<span class="text-on-surface font-semibold hidden sm:inline">Sound &amp; Buzzer Tuner</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" id="top-audio-status-dot"></span>
+</button>
+<div class="hidden sm:flex items-center space-x-1 text-on-surface-variant bg-surface-container-low px-space-sm py-1 rounded border border-outline-variant/20">
+<span class="material-symbols-outlined text-body-sm text-secondary">location_on</span>
+<span class="text-on-surface">Bay 04 — Heavy Machining</span>
+</div>
+<div class="flex items-center space-x-1 text-tertiary-fixed-dim bg-surface-container px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-body-sm">lock</span>
+<span class="hidden sm:inline">TLS 1.3 / PBKDF2</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN OPERATOR CONSOLE CONTAINER -->
+<div class="max-w-4xl mx-auto w-full px-space-md pb-space-lg flex flex-col items-center">
+<!-- Sleek Centered Login Card -->
+<div class="w-full max-w-lg bg-surface-container-low border border-outline-variant/30 rounded-xl p-space-lg shadow-xl relative overflow-hidden mb-space-lg">
+<!-- Amber Accent Glow Bar -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-secondary to-tertiary"></div>
+<!-- Header & Subtitle -->
+<div class="text-center mb-space-md pt-space-xs">
+<div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-primary-container mb-space-xs border border-outline-variant/30">
+<span class="material-symbols-outlined text-headline-sm">login</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold">Sign in to Workstation</h1>
+<p class="font-body-md text-body-sm text-on-surface-variant mt-1">
+        Access plant telemetry, equipment management, and work orders.
+      </p>
+</div>
+<!-- Quick Demo Role Presets (Sleek Segment Pills) -->
+<div class="mb-space-md bg-surface-container-lowest p-space-xs rounded-lg border border-outline-variant/20">
+<div class="flex items-center justify-between px-space-xs py-0.5 mb-1">
+<span class="font-label-sm text-[11px] text-on-surface-variant tracking-wider uppercase font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-body-sm text-primary-container">flash_on</span>
+          Quick Role Login
+        </span>
+<span class="font-label-sm text-[10px] text-outline">1-Click Fill</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-1">
+<button class="p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/10 hover:border-primary-container text-left transition-all group focus:outline-none cursor-pointer" id="btn-preset-admin" onclick="fillCredentials('admin', 'admin123', 'Plant 01 - Heavy Machining (Shop Floor B)', this)" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-primary font-bold group-hover:text-primary-fixed">Admin</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant">L5</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">DDL / Control</span>
+</button>
+<button class="p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/10 hover:border-secondary text-left transition-all group focus:outline-none cursor-pointer" id="btn-preset-manager" onclick="fillCredentials('manager', 'manager123', 'Plant 01 - Heavy Machining (Shop Floor B)', this)" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-secondary font-bold group-hover:text-secondary-fixed">Manager</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant">L4</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">Approvals &amp; WO</span>
+</button>
+<button class="p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/10 hover:border-tertiary text-left transition-all group focus:outline-none cursor-pointer" id="btn-preset-tech" onclick="fillCredentials('tech', 'tech123', 'Plant 02 - Assembly &amp; Robotics', this)" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-tertiary font-bold group-hover:text-tertiary-fixed">Tech</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant">L3</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">Field Execution</span>
+</button>
+<button class="p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/10 hover:border-outline text-left transition-all group focus:outline-none cursor-pointer" id="btn-preset-viewer" onclick="fillCredentials('viewer', 'viewer123', 'Plant 01 - Heavy Machining (Shop Floor B)', this)" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant font-bold group-hover:text-on-surface">Viewer</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant">L1</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">Read-Only</span>
+</button>
+</div>
+</div>
+<!-- Credential Authentication Form -->
+<form class="space-y-space-sm" id="auth-form" onsubmit="handleLoginSubmit(event)">
+<!-- Field 1: Operator ID / Username -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 font-semibold tracking-wide" for="username">
+          Operator ID or Username
+        </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">person</span>
+</div>
+<input class="w-full pl-10 pr-space-md py-2.5 bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-all" id="username" name="username" placeholder="e.g. raj.sharma or admin" required="" type="text"/>
+</div>
+</div>
+<!-- Field 2: Password / Security Hash -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold tracking-wide" for="password">
+            Security Passphrase
+          </label>
+<div class="flex items-center space-x-1">
+<button class="inline-flex items-center gap-1 font-label-sm text-[11px] text-secondary bg-surface-container hover:bg-surface-container-high border border-secondary/30 hover:border-secondary px-2 py-0.5 rounded transition-all shadow-sm group focus:outline-none cursor-pointer" id="btn-rfid-modal-open" onclick="openRfidModal()" type="button"><span class="material-symbols-outlined text-[14px] text-secondary group-hover:scale-110 transition-transform animate-pulse">contactless</span><span>RFID badge login</span></button>
+<button class="inline-flex items-center p-0.5 font-label-sm text-[11px] text-on-surface-variant hover:text-secondary bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 hover:border-secondary/50 rounded transition-all cursor-pointer" onclick="openAudioConfigModal()" title="Tone &amp; Buzzer Synthesizer Configuration" type="button">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">lock</span>
+</div>
+<input class="w-full pl-10 pr-10 py-2.5 bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-all" id="password" name="password" placeholder="••••••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-space-sm flex items-center text-on-surface-variant hover:text-on-surface focus:outline-none" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-body-md" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Field 3: Assigned Facility Workstation -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 font-semibold tracking-wide" for="workstation">
+          Assigned Workstation
+        </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">domain</span>
+</div>
+<select class="w-full pl-10 pr-space-md py-2.5 bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-primary-container appearance-none cursor-pointer" id="workstation" name="workstation">
+<option value="Plant 01 - Heavy Machining (Shop Floor B)">Plant 01 - Heavy Machining (Shop Floor B)</option>
+<option value="Plant 02 - Assembly &amp; Robotics">Plant 02 - Assembly &amp; Robotics</option>
+<option value="Plant 03 - Thermal Utilities &amp; Boilers">Plant 03 - Thermal Utilities &amp; Boilers</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Session Persistence & Reset Request -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center space-x-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-lowest text-primary-container focus:ring-0 focus:ring-offset-0 cursor-pointer accent-amber-500" id="remember-shift" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Remember for 12h Shift</span>
+</label>
+<button class="font-label-sm text-[11px] text-on-surface-variant hover:text-primary transition-colors focus:outline-none" onclick="triggerRegistrationRequest()" type="button">
+          Request ID / Access
+        </button>
+</div>
+<!-- Notification Feedback Box -->
+<div class="hidden p-space-sm rounded font-label-sm text-label-sm bg-error-container text-error flex items-start gap-space-xs" id="auth-alert">
+<span class="material-symbols-outlined text-body-md">error</span>
+<div class="flex-1" id="auth-alert-message"></div>
+</div>
+<!-- Primary Action CTA Button -->
+<div class="pt-space-xs">
+<button class="w-full h-11 bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold rounded hover:bg-surface-tint focus:outline-none focus:ring-2 focus:ring-primary shadow flex items-center justify-center space-x-2 transition-all active:scale-[0.99] cursor-pointer" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="tracking-wide">Sign In to Terminal</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Quick Plant Module Navigation Strip -->
+<div class="w-full max-w-2xl bg-surface-container rounded-xl p-space-md border border-outline-variant/20">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center space-x-space-xs font-label-sm text-label-sm text-on-surface font-semibold">
+<span class="material-symbols-outlined text-primary-container text-body-md">grid_view</span>
+<span>Direct Plant Module Shortcuts</span>
+</div>
+<span class="font-label-sm text-[11px] text-tertiary bg-surface-container-low px-2 py-0.5 rounded border border-outline-variant/10">Direct Jump Enabled</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-space-xs">
+<a class="flex flex-col items-center justify-center p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-primary-container transition-all group text-center" href="/dashboard">
+<span class="material-symbols-outlined text-headline-sm text-primary mb-1 group-hover:scale-110 transition-transform">monitoring</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Dashboard</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Plant Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-secondary transition-all group text-center" href="/equipment">
+<span class="material-symbols-outlined text-headline-sm text-secondary mb-1 group-hover:scale-110 transition-transform">precision_manufacturing</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Equipment</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Asset Registry</span>
+</a>
+<a class="flex flex-col items-center justify-center p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-tertiary transition-all group text-center" href="/work-orders">
+<span class="material-symbols-outlined text-headline-sm text-tertiary mb-1 group-hover:scale-110 transition-transform">assignment_turned_in</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Work Orders</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Maintenance</span>
+</a>
+<a class="flex flex-col items-center justify-center p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-primary-fixed-dim transition-all group text-center" href="/pm-schedules">
+<span class="material-symbols-outlined text-headline-sm text-primary-fixed-dim mb-1 group-hover:scale-110 transition-transform">calendar_month</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">PM Plans</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Schedules</span>
+</a>
+<a class="flex flex-col items-center justify-center p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-secondary-container transition-all group text-center col-span-2 sm:col-span-1" href="/sql-lab">
+<span class="material-symbols-outlined text-headline-sm text-secondary-container mb-1 group-hover:scale-110 transition-transform">terminal</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">SQL Lab</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Database Tools</span>
+</a>
+</div>
+</div>
+</div>
+<!-- WORKSTATION MODULE SELECTOR DIALOG MODAL -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm hidden" id="rfid-scanner-modal"><div class="bg-surface-container border border-outline-variant/30 rounded-xl shadow-xl max-w-lg w-full mx-space-md p-space-lg relative overflow-hidden animate-in fade-in zoom-in duration-200"><div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-secondary to-tertiary"></div>
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/30 mb-space-md">
+<div>
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-secondary text-headline-sm">contactless</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">RFID / NFC Badge Reader</h3>
+</div>
+<p class="font-label-sm text-[11px] text-tertiary flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>Ready — 13.56 MHz ISO 14443A • Node Terminal 04</span>
+</p>
+</div>
+<div class="flex items-center space-x-2">
+<!-- Audio Feedback Toggle Button -->
+<button class="inline-flex items-center gap-1.5 font-label-sm text-[11px] bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-on-surface px-2 py-1 rounded transition-colors cursor-pointer" id="btn-audio-toggle" onclick="toggleAudioMute()" title="Toggle Synthesized Audio Cues" type="button">
+<span class="material-symbols-outlined text-[15px] text-secondary" id="audio-toggle-icon">volume_up</span>
+<span id="audio-toggle-label">Audio: 85 dB</span>
+</button>
+<!-- Gear Tuner Icon in Modal -->
+<button class="text-on-surface-variant hover:text-secondary p-1 rounded hover:bg-surface-container-high transition-colors cursor-pointer" onclick="openAudioConfigModal()" title="Tone &amp; Buzzer Synthesizer Configuration" type="button"><span class="material-symbols-outlined text-body-lg">tune</span></button>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container-high transition-colors cursor-pointer" onclick="closeRfidModal()" type="button"><span class="material-symbols-outlined text-body-lg">close</span></button>
+</div>
+</div>
+<div class="relative flex flex-col items-center justify-center py-6 px-4 bg-surface-container-lowest rounded-xl border border-outline-variant/20 mb-space-md overflow-hidden" id="rfid-reader-target">
+<!-- Ripple Wave Effect Container -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40" id="rfid-ripple-container">
+<div class="w-48 h-48 rounded-full border border-secondary/20 animate-ping" style="animation-duration: 3s;"></div>
+<div class="w-36 h-36 rounded-full border border-secondary/30 animate-ping" style="animation-duration: 2.2s;"></div>
+<div class="w-24 h-24 rounded-full border border-secondary/40 animate-ping" style="animation-duration: 1.5s;"></div>
+</div>
+<div class="relative z-10 w-24 h-24 rounded-full bg-surface-container/90 border border-secondary/40 flex items-center justify-center mb-3 shadow-lg group transition-all" id="rfid-scanner-orb">
+<span class="material-symbols-outlined text-4xl text-secondary transition-all" id="rfid-icon-display">contactless</span>
+</div>
+<div class="text-center relative z-10">
+<div class="font-label-md text-label-md font-bold text-on-surface mb-0.5" id="rfid-scanner-headline">Tap Badge to Sensor</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant max-w-xs" id="rfid-scanner-subtext">Hold certified operator badge or physical keyfob against terminal target.</div>
+</div>
+<!-- Visual Sound Waveform & Audio Cue Indicator -->
+<div class="relative z-10 flex flex-col items-center mt-3 pt-2 border-t border-outline-variant/10 w-full max-w-xs">
+<div class="flex items-center justify-between w-full mb-1.5 px-1">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">graphic_eq</span>
+Soundwave Synthesizer
+</span>
+<button class="font-label-sm text-[10px] text-secondary underline hover:text-secondary-fixed ml-1 cursor-pointer" onclick="openAudioConfigModal()" type="button">[Tune Tone]</button>
+</div>
+<span class="font-label-sm text-[10px] text-tertiary bg-surface-container px-1.5 py-0.5 rounded border border-outline-variant/20 transition-all opacity-0" id="audio-beep-badge">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary mr-1 animate-ping"></span>Audio Beep Confirmed
+</span>
+</div>
+<!-- Dynamic Audio Waveform Visualizer Bars -->
+<div class="flex items-end justify-center gap-1 h-5 w-full bg-surface-container/60 rounded px-3 py-1 border border-outline-variant/20" id="audio-wave-visualizer">
+<span class="w-1 bg-secondary/40 rounded-full transition-all duration-150 h-1 wave-bar" style="height: 4px;"></span>
+<span class="w-1 bg-secondary/60 rounded-full transition-all duration-150 h-1 wave-bar" style="height: 6px;"></span>
+<span class="w-1 bg-secondary rounded-full transition-all duration-150 h-2 wave-bar" style="height: 8px;"></span>
+<span class="w-1 bg-primary-container rounded-full transition-all duration-150 h-3 wave-bar" style="height: 12px;"></span>
+<span class="w-1 bg-tertiary rounded-full transition-all duration-150 h-2 wave-bar" style="height: 7px;"></span>
+<span class="w-1 bg-secondary rounded-full transition-all duration-150 h-3 wave-bar" style="height: 10px;"></span>
+<span class="w-1 bg-secondary/70 rounded-full transition-all duration-150 h-1 wave-bar" style="height: 5px;"></span>
+<span class="w-1 bg-secondary/40 rounded-full transition-all duration-150 h-1 wave-bar" style="height: 4px;"></span>
+</div>
+</div>
+<div class="w-full max-w-xs mt-3 h-1 bg-surface-container-high rounded-full overflow-hidden hidden" id="rfid-progress-bar-wrap">
+<div class="h-full bg-secondary transition-all duration-300 w-0" id="rfid-progress-bar"></div>
+</div>
+</div>
+<div class="mb-space-md">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-[11px] text-on-surface-variant tracking-wider uppercase font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-body-sm text-primary-container">bolt</span>Simulate Badge Tap (Quick Test)
+</span>
+<span class="font-label-sm text-[10px] text-outline">Industrial Acoustic Emulation</span>
+</div>
+<div class="grid grid-cols-2 gap-2" id="rfid-badge-list">
+<button class="flex items-center p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-secondary transition-all text-left group cursor-pointer" onclick="simulateBadgeScan('tech', 'tech123', 'Plant 02 - Assembly &amp; Robotics', 'Raj Sharma', 'Lead Tech', 'UID: 9A-4F-E2')" type="button">
+<span class="material-symbols-outlined text-secondary mr-2 group-hover:scale-110 transition-transform">badge</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface font-semibold truncate">Raj Sharma</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">Tech • UID: 9A-4F-E2</div>
+</div>
+</button>
+<button class="flex items-center p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-primary-container transition-all text-left group cursor-pointer" onclick="simulateBadgeScan('manager', 'manager123', 'Plant 01 - Heavy Machining (Shop Floor B)', 'Sarah Ahmed', 'Plant Mgr', 'UID: B1-3C-78')" type="button">
+<span class="material-symbols-outlined text-primary-container mr-2 group-hover:scale-110 transition-transform">badge</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface font-semibold truncate">Sarah Ahmed</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">Manager • UID: B1-3C-78</div>
+</div>
+</button>
+<button class="flex items-center p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-tertiary transition-all text-left group cursor-pointer" onclick="simulateBadgeScan('admin', 'admin123', 'Plant 01 - Heavy Machining (Shop Floor B)', 'A. Kowalski', 'Chief Control', 'UID: FF-01-A9')" type="button">
+<span class="material-symbols-outlined text-tertiary mr-2 group-hover:scale-110 transition-transform">badge</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface font-semibold truncate">A. Kowalski</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">Admin • UID: FF-01-A9</div>
+</div>
+</button>
+<button class="flex items-center p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/10 hover:border-outline transition-all text-left group cursor-pointer" onclick="simulateBadgeScan('viewer', 'viewer123', 'Plant 01 - Heavy Machining (Shop Floor B)', 'Safety Auditor', 'Inspection', 'UID: 44-7C-10')" type="button">
+<span class="material-symbols-outlined text-outline mr-2 group-hover:scale-110 transition-transform">badge</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface font-semibold truncate">Safety Auditor</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">Viewer • UID: 44-7C-10</div>
+</div>
+</button>
+</div>
+<!-- Simulation: Access Denied / Invalid Badge Button for Audio Testing -->
+<div class="mt-2 pt-2 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Test Audio Warnings:</span>
+<button class="flex items-center gap-1 px-2 py-1 rounded bg-error-container/20 hover:bg-error-container/40 border border-error/30 text-error font-label-sm text-[11px] transition-colors cursor-pointer" onclick="simulateInvalidBadgeScan()" type="button">
+<span class="material-symbols-outlined text-[14px]">gpp_bad</span>
+<span>Simulate Invalid / Unrecognized RFID (Error Buzz)</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20">
+<div class="flex items-center space-x-1.5 text-label-sm text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-body-sm text-outline">nfc</span>
+<span>NFC Reader: Polling active &amp; acoustic cues enabled</span>
+</div>
+<button class="px-space-md py-1.5 bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-on-surface font-label-sm text-label-sm rounded transition-all cursor-pointer" onclick="closeRfidModal()" type="button">Cancel</button>
+</div>
+</div></div>
+<!-- DEDICATED AUDIO CONFIGURATION / TONE & BUZZER SYNTHESIZER MODAL -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/85 backdrop-blur-sm hidden" id="audio-config-modal">
+<div class="bg-surface-container border border-outline-variant/40 rounded-xl shadow-2xl max-w-xl w-full mx-space-md p-space-lg relative overflow-hidden animate-in fade-in zoom-in duration-200">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary via-primary-container to-tertiary"></div>
+<!-- Modal Header -->
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/30 mb-space-md">
+<div class="flex items-center space-x-space-xs">
+<div class="p-1 rounded bg-secondary/10 border border-secondary/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-headline-sm">graphic_eq</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Acoustic Synthesizer Tuner</h3>
+<p class="font-label-sm text-[11px] text-on-surface-variant">Real-time Web Audio API Hardware Tone Generator</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container-high transition-colors cursor-pointer" onclick="closeAudioConfigModal()" type="button">
+<span class="material-symbols-outlined text-body-lg">close</span>
+</button>
+</div>
+<!-- Main Synthesizer Controls Body -->
+<div class="space-y-space-md">
+<!-- Quick Audio Preset Profiles -->
+<div class="bg-surface-container-lowest p-space-xs rounded-lg border border-outline-variant/20">
+<div class="flex items-center justify-between px-space-xs py-0.5 mb-1.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant tracking-wider uppercase font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-body-sm text-primary-container">tune</span>Audio Preset Profiles
+</span>
+<span class="font-label-sm text-[10px] text-outline">Industrial Acoustic Presets</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+<button class="p-2 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-secondary text-left transition-all group cursor-pointer focus:outline-none" onclick="applyAudioPreset('factory_floor')" type="button">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-secondary font-bold group-hover:text-secondary-fixed">Factory High SPL</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-mono">95dB</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">Sawtooth • 1200 Hz</span>
+</button>
+<button class="p-2 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-tertiary text-left transition-all group cursor-pointer focus:outline-none" onclick="applyAudioPreset('control_room')" type="button">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-tertiary font-bold group-hover:text-tertiary-fixed">Control Room</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-mono">75dB</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">Sine Chime • 880 Hz</span>
+</button>
+<button class="p-2 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-primary text-left transition-all group cursor-pointer focus:outline-none" onclick="applyAudioPreset('mechanical_buzzer')" type="button">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-primary font-bold group-hover:text-primary-fixed">Relay Buzzer</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-mono">85dB</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">Square • 220 Hz</span>
+</button>
+<button class="p-2 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-outline text-left transition-all group cursor-pointer focus:outline-none" onclick="applyAudioPreset('silent_optical')" type="button">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-outline font-bold group-hover:text-on-surface">Silent / LED</span>
+<span class="text-[9px] px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-mono">0dB</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant block truncate">Visual Cue Only</span>
+</button>
+</div>
+</div>
+<!-- Parameter 1: Buzzer Volume Gain (SPL Preset Levels) -->
+<div class="bg-surface-container-low p-space-sm rounded-lg border border-outline-variant/20">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1.5" for="slider-volume">
+<span class="material-symbols-outlined text-[16px] text-secondary">volume_up</span>
+Buzzer Volume Gain
+</label>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-[11px] px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-mono" id="label-volume-db">85 dB SPL (70%)</span>
+</div>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" id="slider-volume" max="100" min="0" oninput="updateVolume(this.value)" step="1" type="range" value="70"/>
+<div class="flex items-center justify-between mt-1 text-[10px] font-label-sm text-on-surface-variant">
+<span class="cursor-pointer hover:text-secondary" onclick="updateVolume(0)">Mute (0 dB)</span>
+<span class="cursor-pointer hover:text-secondary" onclick="updateVolume(45)">75 dB SPL (Quiet)</span>
+<span class="cursor-pointer hover:text-secondary font-semibold text-secondary" onclick="updateVolume(70)">85 dB SPL (Normal)</span>
+<span class="cursor-pointer hover:text-secondary" onclick="updateVolume(100)">95 dB SPL (Loud)</span>
+</div>
+</div>
+<!-- Parameter 2: Tone Pitch & Frequency (Hz) -->
+<div class="bg-surface-container-low p-space-sm rounded-lg border border-outline-variant/20">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1.5" for="slider-frequency">
+<span class="material-symbols-outlined text-[16px] text-primary-container">speed</span>
+Tone Pitch &amp; Frequency
+</label>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-[11px] px-1.5 py-0.5 rounded bg-surface-container-highest text-primary-container font-mono" id="label-frequency-hz">880 Hz</span>
+</div>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-amber-500" id="slider-frequency" max="2200" min="120" oninput="updateFrequency(this.value)" step="10" type="range" value="880"/>
+<!-- Quick Frequency Presets -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-1 mt-2">
+<button class="px-1.5 py-1 text-[10px] font-label-sm bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 text-on-surface-variant hover:text-on-surface truncate text-center cursor-pointer" onclick="updateFrequency(160)" type="button">Deep LOTO (160 Hz)</button>
+<button class="px-1.5 py-1 text-[10px] font-label-sm bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 text-on-surface-variant hover:text-on-surface truncate text-center cursor-pointer" onclick="updateFrequency(880)" type="button">Std Plant (880 Hz)</button>
+<button class="px-1.5 py-1 text-[10px] font-label-sm bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 text-on-surface-variant hover:text-on-surface truncate text-center cursor-pointer" onclick="updateFrequency(1450)" type="button">Piercing (1450 Hz)</button>
+<button class="px-1.5 py-1 text-[10px] font-label-sm bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 text-on-surface-variant hover:text-on-surface truncate text-center cursor-pointer" onclick="updateFrequency(2000)" type="button">Harmonics (2 kHz)</button>
+</div>
+</div>
+<!-- Parameter 3: Acoustic Timbre / Oscillator Waveform -->
+<div class="bg-surface-container-low p-space-sm rounded-lg border border-outline-variant/20">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">multiline_chart</span>
+Acoustic Timbre / Oscillator Waveform
+</label>
+<span class="font-label-sm text-[10px] text-tertiary uppercase tracking-wider font-mono" id="label-waveform-active">SINE WAVE</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5" id="waveform-selector-group">
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container-high border-2 border-secondary text-secondary font-label-sm text-[11px] transition-all cursor-pointer" id="btn-wave-sine" onclick="setWaveform('sine')" type="button">
+<span class="material-symbols-outlined text-body-lg mb-0.5">waves</span>
+<span>Sine (Chime)</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface font-label-sm text-[11px] transition-all cursor-pointer" id="btn-wave-square" onclick="setWaveform('square')" type="button">
+<span class="material-symbols-outlined text-body-lg mb-0.5">view_stream</span>
+<span>Square (Relay)</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface font-label-sm text-[11px] transition-all cursor-pointer" id="btn-wave-sawtooth" onclick="setWaveform('sawtooth')" type="button">
+<span class="material-symbols-outlined text-body-lg mb-0.5">show_chart</span>
+<span>Saw (Warning)</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface font-label-sm text-[11px] transition-all cursor-pointer" id="btn-wave-triangle" onclick="setWaveform('triangle')" type="button">
+<span class="material-symbols-outlined text-body-lg mb-0.5">change_history</span>
+<span>Triangle (Pulse)</span>
+</button>
+</div>
+</div>
+<!-- Interactive Live VU Meter & Audio Tone Testing -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg border border-outline-variant/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-on-surface-variant flex items-center gap-1 font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-secondary">equalizer</span>
+Live VU Level &amp; Acoustic Output Test
+</span>
+<span class="font-label-sm text-[10px] text-tertiary font-mono" id="modal-test-status">Standby • Ready</span>
+</div>
+<!-- Visualizer Bar Strip -->
+<div class="flex items-end justify-center gap-1.5 h-7 w-full bg-surface-container/80 rounded px-3 py-1 border border-outline-variant/20" id="modal-vu-visualizer">
+<span class="w-2 bg-secondary/40 rounded-sm transition-all duration-100 h-1.5 modal-vu-bar"></span>
+<span class="w-2 bg-secondary/60 rounded-sm transition-all duration-100 h-2 modal-vu-bar"></span>
+<span class="w-2 bg-secondary/80 rounded-sm transition-all duration-100 h-3 modal-vu-bar"></span>
+<span class="w-2 bg-secondary rounded-sm transition-all duration-100 h-4 modal-vu-bar"></span>
+<span class="w-2 bg-primary-container rounded-sm transition-all duration-100 h-5 modal-vu-bar"></span>
+<span class="w-2 bg-primary-container rounded-sm transition-all duration-100 h-4 modal-vu-bar"></span>
+<span class="w-2 bg-tertiary rounded-sm transition-all duration-100 h-3 modal-vu-bar"></span>
+<span class="w-2 bg-tertiary rounded-sm transition-all duration-100 h-2 modal-vu-bar"></span>
+<span class="w-2 bg-error-container rounded-sm transition-all duration-100 h-1.5 modal-vu-bar"></span>
+</div>
+<!-- Live Trigger Test Action Buttons -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<button class="flex items-center justify-center gap-1 py-2 px-2 bg-secondary-container/20 hover:bg-secondary-container/30 border border-secondary text-secondary rounded font-label-sm text-[11px] font-semibold transition-all cursor-pointer" onclick="testAcousticTone('standard')" type="button">
+<span class="material-symbols-outlined text-[15px]">play_arrow</span>
+<span>Test Tone</span>
+</button>
+<button class="flex items-center justify-center gap-1 py-2 px-2 bg-tertiary-container/20 hover:bg-tertiary-container/30 border border-tertiary text-tertiary rounded font-label-sm text-[11px] font-semibold transition-all cursor-pointer" onclick="testAcousticTone('granted')" type="button">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>Sample Chime</span>
+</button>
+<button class="flex items-center justify-center gap-1 py-2 px-2 bg-error-container/20 hover:bg-error-container/30 border border-error/50 text-error rounded font-label-sm text-[11px] font-semibold transition-all cursor-pointer" onclick="testAcousticTone('denied')" type="button">
+<span class="material-symbols-outlined text-[15px]">gpp_bad</span>
+<span>Sample Buzzer</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Modal Footer Actions -->
+<div class="flex items-center justify-between pt-space-md mt-space-md border-t border-outline-variant/20">
+<span class="font-label-sm text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check</span>
+<span>Synthesizer parameters automatically applied</span>
+</span>
+<div class="flex items-center space-x-2">
+<button class="px-space-md py-1.5 bg-secondary text-on-secondary font-label-sm text-label-sm font-bold rounded hover:bg-secondary-fixed transition-all cursor-pointer" onclick="closeAudioConfigModal()" type="button">
+Done &amp; Save
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- PERSISTENT DIAGNOSTIC TELEMETRY FOOTER -->
+<footer class="w-full bg-surface-container-lowest py-space-sm px-space-lg border-t border-outline-variant/20 mt-auto">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-1 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center space-x-space-sm">
+<span class="flex items-center gap-1.5 text-on-surface font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+        Plant Node: Terminal 04
+      </span>
+<span class="text-outline">•</span>
+<span>SQLite 3.45 WAL</span>
+<span class="text-outline">•</span>
+<span>Port 5000</span>
+</div>
+<div class="flex items-center space-x-space-sm">
+<span class="text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-body-sm">verified</span>
+        All 9 Services Operational
+      </span>
+<span class="text-outline">•</span>
+<span class="text-on-surface-variant text-[11px]">Encrypted Session</span>
+</div>
+</div>
+</footer>
+<!-- CLIENT-SIDE MICRO-INTERACTIONS & WEB AUDIO SYNTHESIZER SCRIPT -->
+<script>
+    // --- DYNAMIC WEB AUDIO API INDUSTRIAL SOUND SYNTHESIZER SYSTEM ---
+    let audioCtx = null;
+    let isAudioMuted = false;
+    let visualizerTimer = null;
+    let modalVuTimer = null;
+
+    // Synthesizer State Configuration
+    const synthConfig = {
+      volumeGain: 0.70, // 0.0 to 1.0 (70% standard)
+      basePitchHz: 880,  // Base frequency in Hz
+      waveform: 'sine',  // 'sine', 'square', 'sawtooth', 'triangle'
+      splDb: '85 dB SPL'
+    };
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Dynamic Visualizer Wave Animator
+    function pulseAudioVisualizer(durationMs = 400, intensity = 'normal') {
+      const bars = document.querySelectorAll('#audio-wave-visualizer .wave-bar');
+      const badge = document.getElementById('audio-beep-badge');
+      if (!bars.length) return;
+
+      if (badge) {
+        badge.classList.remove('opacity-0');
+        badge.classList.add('opacity-100');
+        setTimeout(() => {
+          badge.classList.remove('opacity-100');
+          badge.classList.add('opacity-0');
+        }, durationMs + 250);
+      }
+
+      const originalHeights = [4, 6, 8, 12, 7, 10, 5, 4];
+      const maxMultiplier = intensity === 'high' ? 1.9 : intensity === 'low' ? 1.2 : 1.5;
+
+      clearInterval(visualizerTimer);
+      const startTime = Date.now();
+
+      visualizerTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        if (elapsed > durationMs) {
+          clearInterval(visualizerTimer);
+          bars.forEach((bar, idx) => {
+            bar.style.height = `${originalHeights[idx]}px`;
+            bar.style.backgroundColor = '';
+          });
+          return;
+        }
+
+        bars.forEach((bar, idx) => {
+          const randHeight = Math.min(20, Math.max(3, Math.round(originalHeights[idx] * (0.6 + Math.random() * maxMultiplier))));
+          bar.style.height = `${randHeight}px`;
+          if (intensity === 'error') {
+            bar.style.backgroundColor = '#ffb4ab';
+          } else if (intensity === 'success') {
+            bar.style.backgroundColor = '#56e5a9';
+          }
+        });
+      }, 50);
+    }
+
+    // Modal VU Meter Pulse
+    function pulseModalVu(durationMs = 400, colorClass = '#4cd7f6') {
+      const bars = document.querySelectorAll('#modal-vu-visualizer .modal-vu-bar');
+      if (!bars.length) return;
+
+      const baseHeights = [6, 8, 12, 16, 20, 16, 12, 8, 6];
+      const gainFactor = Math.max(0.2, synthConfig.volumeGain);
+
+      clearInterval(modalVuTimer);
+      const startTime = Date.now();
+
+      modalVuTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        if (elapsed > durationMs) {
+          clearInterval(modalVuTimer);
+          bars.forEach((bar, idx) => {
+            bar.style.height = `${baseHeights[idx] * 0.4}px`;
+            bar.style.backgroundColor = '';
+          });
+          return;
+        }
+
+        bars.forEach((bar, idx) => {
+          const target = Math.min(26, Math.max(4, Math.round(baseHeights[idx] * gainFactor * (0.5 + Math.random() * 1.3))));
+          bar.style.height = `${target}px`;
+          bar.style.backgroundColor = colorClass;
+        });
+      }, 40);
+    }
+
+    // --- SYNTHESIZER GENERATORS (HONOR CURRENT CONFIG) ---
+
+    // Arming chirp
+    function playArmingChirp() {
+      if (isAudioMuted || synthConfig.volumeGain <= 0) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      pulseAudioVisualizer(220, 'low');
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+
+      osc.type = synthConfig.waveform;
+      const freq = synthConfig.basePitchHz * 0.5;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.12);
+
+      const maxGain = 0.08 * synthConfig.volumeGain;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(maxGain, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.19);
+    }
+
+    // Card tone / Scan tone
+    function playScanCardTone() {
+      if (isAudioMuted || synthConfig.volumeGain <= 0) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      pulseAudioVisualizer(260, 'normal');
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+
+      osc.type = synthConfig.waveform;
+      osc.frequency.setValueAtTime(synthConfig.basePitchHz, now);
+      osc.frequency.exponentialRampToValueAtTime(synthConfig.basePitchHz * 1.5, now + 0.12);
+
+      const maxGain = 0.14 * synthConfig.volumeGain;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(maxGain, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.23);
+    }
+
+    // Processing tick
+    function playProcessingTick() {
+      if (isAudioMuted || synthConfig.volumeGain <= 0) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      pulseAudioVisualizer(120, 'low');
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+
+      osc.type = synthConfig.waveform;
+      osc.frequency.setValueAtTime(synthConfig.basePitchHz * 2, now);
+      osc.frequency.setValueAtTime(synthConfig.basePitchHz * 2.5, now + 0.03);
+
+      const maxGain = 0.07 * synthConfig.volumeGain;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(maxGain, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.09);
+    }
+
+    // Access granted harmonic chime
+    function playAccessGrantedChime() {
+      if (isAudioMuted || synthConfig.volumeGain <= 0) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      pulseAudioVisualizer(700, 'success');
+      const now = ctx.currentTime;
+      // Proportional harmonic progression based on custom base frequency
+      const base = synthConfig.basePitchHz * 0.6;
+      const notes = [base, base * 1.25, base * 1.5, base * 2.0];
+
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const noteStart = now + (idx * 0.045);
+
+        osc.type = synthConfig.waveform === 'sawtooth' ? 'triangle' : synthConfig.waveform;
+        osc.frequency.setValueAtTime(freq, noteStart);
+
+        const maxGain = (0.13 * synthConfig.volumeGain) / (idx + 1);
+        gain.gain.setValueAtTime(0.001, noteStart);
+        gain.gain.linearRampToValueAtTime(maxGain, noteStart + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.55);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(noteStart);
+        osc.stop(noteStart + 0.56);
+      });
+    }
+
+    // Access denied / warning double-buzz
+    function playAccessDeniedBuzz() {
+      if (isAudioMuted || synthConfig.volumeGain <= 0) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      pulseAudioVisualizer(450, 'error');
+      const now = ctx.currentTime;
+      const baseBuzzerPitch = Math.min(300, Math.max(80, synthConfig.basePitchHz * 0.25));
+
+      [0, 0.18].forEach(offset => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const buzzStart = now + offset;
+
+        // Buzzer uses sawtooth or square for harsh alarm presence
+        osc.type = synthConfig.waveform === 'sine' ? 'sawtooth' : synthConfig.waveform;
+        osc.frequency.setValueAtTime(baseBuzzerPitch, buzzStart);
+        osc.frequency.linearRampToValueAtTime(baseBuzzerPitch * 0.8, buzzStart + 0.12);
+
+        const maxGain = 0.16 * synthConfig.volumeGain;
+        gain.gain.setValueAtTime(0.001, buzzStart);
+        gain.gain.linearRampToValueAtTime(maxGain, buzzStart + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, buzzStart + 0.14);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(buzzStart);
+        osc.stop(buzzStart + 0.15);
+      });
+    }
+
+    // --- AUDIO CONFIGURATION CONTROLS ---
+
+    function openAudioConfigModal() {
+      const modal = document.getElementById('audio-config-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        syncAudioConfigUI();
+        pulseModalVu(300, '#4cd7f6');
+      }
+    }
+
+    function closeAudioConfigModal() {
+      const modal = document.getElementById('audio-config-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function syncAudioConfigUI() {
+      const volSlider = document.getElementById('slider-volume');
+      const freqSlider = document.getElementById('slider-frequency');
+      const volLabel = document.getElementById('label-volume-db');
+      const freqLabel = document.getElementById('label-frequency-hz');
+      const waveLabel = document.getElementById('label-waveform-active');
+
+      if (volSlider) volSlider.value = Math.round(synthConfig.volumeGain * 100);
+      if (freqSlider) freqSlider.value = synthConfig.basePitchHz;
+      if (volLabel) volLabel.textContent = `${synthConfig.splDb} (${Math.round(synthConfig.volumeGain * 100)}%)`;
+      if (freqLabel) freqLabel.textContent = `${synthConfig.basePitchHz} Hz`;
+      if (waveLabel) waveLabel.textContent = `${synthConfig.waveform.toUpperCase()} WAVE`;
+
+      updateWaveformButtonsUI();
+    }
+
+    function updateVolume(val) {
+      const num = parseInt(val, 10);
+      synthConfig.volumeGain = num / 100;
+      
+      let dbStr = '85 dB SPL';
+      if (num === 0) dbStr = 'Muted (0 dB)';
+      else if (num < 50) dbStr = '75 dB SPL';
+      else if (num >= 85) dbStr = '95 dB SPL';
+      else dbStr = '85 dB SPL';
+
+      synthConfig.splDb = dbStr;
+
+      const volLabel = document.getElementById('label-volume-db');
+      if (volLabel) volLabel.textContent = `${dbStr} (${num}%)`;
+
+      const audioToggleLabel = document.getElementById('audio-toggle-label');
+      if (audioToggleLabel) audioToggleLabel.textContent = `Audio: ${num === 0 ? 'Muted' : dbStr.split(' ')[0] + ' dB'}`;
+
+      if (num === 0) {
+        isAudioMuted = true;
+      } else {
+        isAudioMuted = false;
+      }
+
+      pulseModalVu(200, '#4cd7f6');
+    }
+
+    function updateFrequency(val) {
+      const hz = parseInt(val, 10);
+      synthConfig.basePitchHz = hz;
+
+      const freqSlider = document.getElementById('slider-frequency');
+      if (freqSlider) freqSlider.value = hz;
+
+      const freqLabel = document.getElementById('label-frequency-hz');
+      if (freqLabel) freqLabel.textContent = `${hz} Hz`;
+
+      pulseModalVu(200, '#f59e0b');
+    }
+
+    function setWaveform(wave) {
+      synthConfig.waveform = wave;
+      const waveLabel = document.getElementById('label-waveform-active');
+      if (waveLabel) waveLabel.textContent = `${wave.toUpperCase()} WAVE`;
+      updateWaveformButtonsUI();
+      pulseModalVu(250, '#56e5a9');
+    }
+
+    function updateWaveformButtonsUI() {
+      const types = ['sine', 'square', 'sawtooth', 'triangle'];
+      types.forEach(t => {
+        const btn = document.getElementById(`btn-wave-${t}`);
+        if (!btn) return;
+        if (t === synthConfig.waveform) {
+          btn.className = "flex flex-col items-center justify-center p-2 rounded bg-surface-container-high border-2 border-secondary text-secondary font-label-sm text-[11px] transition-all cursor-pointer shadow-sm";
+        } else {
+          btn.className = "flex flex-col items-center justify-center p-2 rounded bg-surface-container border border-outline-variant/30 text-on-surface-variant hover:text-on-surface font-label-sm text-[11px] transition-all cursor-pointer";
+        }
+      });
+    }
+
+    // Apply quick preset profiles
+    function applyAudioPreset(presetName) {
+      if (presetName === 'factory_floor') {
+        synthConfig.waveform = 'sawtooth';
+        synthConfig.basePitchHz = 1200;
+        synthConfig.volumeGain = 0.95;
+        synthConfig.splDb = '95 dB SPL';
+        isAudioMuted = false;
+      } else if (presetName === 'control_room') {
+        synthConfig.waveform = 'sine';
+        synthConfig.basePitchHz = 880;
+        synthConfig.volumeGain = 0.65;
+        synthConfig.splDb = '75 dB SPL';
+        isAudioMuted = false;
+      } else if (presetName === 'mechanical_buzzer') {
+        synthConfig.waveform = 'square';
+        synthConfig.basePitchHz = 220;
+        synthConfig.volumeGain = 0.85;
+        synthConfig.splDb = '85 dB SPL';
+        isAudioMuted = false;
+      } else if (presetName === 'silent_optical') {
+        synthConfig.volumeGain = 0;
+        synthConfig.splDb = 'Muted (0 dB)';
+        isAudioMuted = true;
+      }
+
+      syncAudioConfigUI();
+      const status = document.getElementById('modal-test-status');
+      if (status) {
+        status.textContent = `Applied: ${presetName.replace('_', ' ').toUpperCase()}`;
+        setTimeout(() => { status.textContent = 'Standby • Ready'; }, 1500);
+      }
+
+      if (!isAudioMuted) {
+        testAcousticTone('standard');
+      } else {
+        pulseModalVu(400, '#a08e7a');
+      }
+    }
+
+    // Interactive Test Audio Trigger inside Modal
+    function testAcousticTone(type = 'standard') {
+      const status = document.getElementById('modal-test-status');
+      if (isAudioMuted || synthConfig.volumeGain === 0) {
+        if (status) status.textContent = 'Tone Muted (Gain: 0%)';
+        pulseModalVu(300, '#a08e7a');
+        return;
+      }
+
+      if (type === 'standard') {
+        if (status) status.textContent = `Playing ${synthConfig.waveform} @ ${synthConfig.basePitchHz}Hz`;
+        playScanCardTone();
+        pulseModalVu(260, '#4cd7f6');
+      } else if (type === 'granted') {
+        if (status) status.textContent = 'Harmonic Chime Output';
+        playAccessGrantedChime();
+        pulseModalVu(600, '#56e5a9');
+      } else if (type === 'denied') {
+        if (status) status.textContent = 'Alarm Buzzer Output';
+        playAccessDeniedBuzz();
+        pulseModalVu(450, '#ffb4ab');
+      }
+
+      setTimeout(() => {
+        if (status) status.textContent = 'Standby • Ready';
+      }, 800);
+    }
+
+    // Toggle Audio Mute State
+    function toggleAudioMute() {
+      isAudioMuted = !isAudioMuted;
+      const icon = document.getElementById('audio-toggle-icon');
+      const label = document.getElementById('audio-toggle-label');
+      const dot = document.getElementById('top-audio-status-dot');
+
+      if (isAudioMuted) {
+        if (icon) {
+          icon.textContent = 'volume_off';
+          icon.classList.remove('text-secondary');
+          icon.classList.add('text-outline');
+        }
+        if (label) label.textContent = 'Audio: Muted';
+        if (dot) {
+          dot.classList.remove('bg-secondary', 'animate-pulse');
+          dot.classList.add('bg-outline');
+        }
+      } else {
+        if (icon) {
+          icon.textContent = 'volume_up';
+          icon.classList.remove('text-outline');
+          icon.classList.add('text-secondary');
+        }
+        const spl = synthConfig.volumeGain > 0.8 ? '95 dB' : synthConfig.volumeGain > 0.5 ? '85 dB' : '75 dB';
+        if (label) label.textContent = `Audio: ${spl}`;
+        if (dot) {
+          dot.classList.remove('bg-outline');
+          dot.classList.add('bg-secondary', 'animate-pulse');
+        }
+        playArmingChirp();
+      }
+    }
+
+    // RFID Modal Controls
+    function openRfidModal() {
+      const modal = document.getElementById('rfid-scanner-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        resetRfidScannerView();
+        // Play arming chirp on modal opening
+        playArmingChirp();
+      }
+    }
+
+    function closeRfidModal() {
+      const modal = document.getElementById('rfid-scanner-modal');
+      if (modal) modal.classList.add('hidden');
+      resetRfidScannerView();
+    }
+
+    function resetRfidScannerView() {
+      const orb = document.getElementById('rfid-scanner-orb');
+      const icon = document.getElementById('rfid-icon-display');
+      const headline = document.getElementById('rfid-scanner-headline');
+      const subtext = document.getElementById('rfid-scanner-subtext');
+      const progressWrap = document.getElementById('rfid-progress-bar-wrap');
+      const progressBar = document.getElementById('rfid-progress-bar');
+      const ripple = document.getElementById('rfid-ripple-container');
+
+      if (orb) {
+        orb.className = "relative z-10 w-24 h-24 rounded-full bg-surface-container/90 border border-secondary/40 flex items-center justify-center mb-3 shadow-lg group transition-all";
+      }
+      if (icon) {
+        icon.textContent = "contactless";
+        icon.className = "material-symbols-outlined text-4xl text-secondary transition-all";
+      }
+      if (headline) headline.textContent = "Tap Badge to Sensor";
+      if (subtext) subtext.textContent = "Hold certified operator badge or physical keyfob against terminal target.";
+      if (progressWrap) progressWrap.classList.add('hidden');
+      if (progressBar) progressBar.style.width = '0%';
+      if (ripple) ripple.classList.remove('hidden');
+    }
+
+    // Badge scan simulation with full audio sequence
+    function simulateBadgeScan(user, pass, workstation, operatorName, roleTitle, uid) {
+      const orb = document.getElementById('rfid-scanner-orb');
+      const icon = document.getElementById('rfid-icon-display');
+      const headline = document.getElementById('rfid-scanner-headline');
+      const subtext = document.getElementById('rfid-scanner-subtext');
+      const progressWrap = document.getElementById('rfid-progress-bar-wrap');
+      const progressBar = document.getElementById('rfid-progress-bar');
+
+      // 1. Scan initiation tone
+      playScanCardTone();
+
+      if (orb) {
+        orb.className = "relative z-10 w-24 h-24 rounded-full bg-secondary-container/20 border-2 border-secondary flex items-center justify-center mb-3 shadow-lg scale-110 transition-all";
+      }
+      if (icon) {
+        icon.textContent = "sync";
+        icon.className = "material-symbols-outlined text-4xl text-secondary animate-spin";
+      }
+      if (headline) headline.textContent = `Card Detected: ${uid}`;
+      if (subtext) subtext.textContent = "Reading cryptographic ISO 14443A signature & token...";
+      if (progressWrap) progressWrap.classList.remove('hidden');
+      if (progressBar) progressBar.style.width = '45%';
+
+      // 2. Middle processing tick
+      setTimeout(() => {
+        playProcessingTick();
+        if (progressBar) progressBar.style.width = '85%';
+        if (subtext) subtext.textContent = `Authorizing credentials for ${operatorName} (${roleTitle})...`;
+      }, 350);
+
+      // 3. Success / Access granted harmonic chime
+      setTimeout(() => {
+        playAccessGrantedChime();
+
+        if (progressBar) progressBar.style.width = '100%';
+        if (orb) {
+          orb.className = "relative z-10 w-24 h-24 rounded-full bg-tertiary-container/30 border-2 border-tertiary flex items-center justify-center mb-3 shadow-xl scale-105 transition-all";
+        }
+        if (icon) {
+          icon.textContent = "check_circle";
+          icon.className = "material-symbols-outlined text-4xl text-tertiary";
+        }
+        if (headline) headline.textContent = "Access Granted";
+        if (subtext) subtext.innerHTML = `<span class="text-tertiary font-bold">${operatorName}</span> authenticated as ${roleTitle}. Transferring token...`;
+
+        fillCredentials(user, pass, workstation);
+
+        setTimeout(() => {
+          closeRfidModal();
+          const alertBox = document.getElementById('auth-alert');
+          const alertMsg = document.getElementById('auth-alert-message');
+          if (alertBox && alertMsg) {
+            alertBox.classList.remove('hidden', 'bg-error-container', 'text-error');
+            alertBox.classList.add('bg-surface-container-high', 'text-tertiary');
+            alertMsg.innerHTML = `RFID_VERIFIED: Badge [${uid}] verified for <strong>${operatorName}</strong> (${roleTitle}). Click Sign In or press Enter.`;
+          }
+        }, 750);
+      }, 700);
+    }
+
+    // Invalid badge scan simulation with warning buzzer
+    function simulateInvalidBadgeScan() {
+      const orb = document.getElementById('rfid-scanner-orb');
+      const icon = document.getElementById('rfid-icon-display');
+      const headline = document.getElementById('rfid-scanner-headline');
+      const subtext = document.getElementById('rfid-scanner-subtext');
+      const progressWrap = document.getElementById('rfid-progress-bar-wrap');
+      const progressBar = document.getElementById('rfid-progress-bar');
+
+      playScanCardTone();
+
+      if (orb) {
+        orb.className = "relative z-10 w-24 h-24 rounded-full bg-error-container/20 border-2 border-error flex items-center justify-center mb-3 shadow-lg scale-105 transition-all";
+      }
+      if (icon) {
+        icon.textContent = "error";
+        icon.className = "material-symbols-outlined text-4xl text-error animate-bounce";
+      }
+      if (headline) headline.textContent = "Access Denied: Unregistered RFID";
+      if (subtext) subtext.textContent = "UID: 00-AA-ERR not associated with active plant clearance.";
+      if (progressWrap) progressWrap.classList.remove('hidden');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        progressBar.className = "h-full bg-error transition-all duration-300";
+      }
+
+      setTimeout(() => {
+        playAccessDeniedBuzz();
+      }, 250);
+
+      setTimeout(() => {
+        resetRfidScannerView();
+      }, 2000);
+    }
+
+    function fillCredentials(user, pass, workstationName) {
+      const uInput = document.getElementById('username');
+      const pInput = document.getElementById('password');
+      const wSelect = document.getElementById('workstation');
+      
+      if (uInput) uInput.value = user;
+      if (pInput) pInput.value = pass;
+      if (wSelect && workstationName) {
+        for (let i = 0; i < wSelect.options.length; i++) {
+          if (wSelect.options[i].value === workstationName) {
+            wSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      
+      const alertBox = document.getElementById('auth-alert');
+      if (alertBox) alertBox.classList.add('hidden');
+      
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.classList.add('ring-2', 'ring-primary');
+        setTimeout(() => submitBtn.classList.remove('ring-2', 'ring-primary'), 400);
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const pInput = document.getElementById('password');
+      const eyeIcon = document.getElementById('eye-icon');
+      if (!pInput || !eyeIcon) return;
+      
+      if (pInput.type === 'password') {
+        pInput.type = 'text';
+        eyeIcon.textContent = 'visibility_off';
+      } else {
+        pInput.type = 'password';
+        eyeIcon.textContent = 'visibility';
+      }
+    }
+
+    function triggerRegistrationRequest() {
+      const alertBox = document.getElementById('auth-alert');
+      const alertMsg = document.getElementById('auth-alert-message');
+      if (!alertBox || !alertMsg) return;
+      
+      alertBox.classList.remove('hidden', 'bg-error-container', 'text-error');
+      alertBox.classList.add('bg-surface-container-high', 'text-primary');
+      alertMsg.textContent = 'ACCESS_REQUEST: Contact plant dispatch supervisor (Terminal 01) or safety control room for new badge enrollment.';
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const alertBox = document.getElementById('auth-alert');
+      const alertMsg = document.getElementById('auth-alert-message');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (!u || !p) {
+        playAccessDeniedBuzz();
+        if (alertBox && alertMsg) {
+          alertBox.classList.remove('hidden', 'bg-surface-container-high', 'text-secondary');
+          alertBox.classList.add('bg-error-container', 'text-error');
+          alertMsg.textContent = 'AUTHENTICATION_FAILED: Operator ID and security passphrase are required.';
+        }
+        return;
+      }
+
+      // Indicate loading
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <span class="material-symbols-outlined animate-spin text-headline-sm">sync</span>
+          <span class="tracking-wide">VERIFYING PBKDF2 HASH &amp; RBAC PERMISSIONS...</span>
+        `;
+      }
+
+      playScanCardTone();
+
+      setTimeout(() => {
+        playAccessGrantedChime();
+        if (alertBox && alertMsg) {
+          alertBox.classList.remove('hidden', 'bg-error-container', 'text-error');
+          alertBox.classList.add('bg-surface-container-high', 'text-tertiary');
+          alertMsg.innerHTML = `AUTH_GRANTED: Session initialized for <strong>${u}</strong>. Launching telemetry pipeline...`;
+        }
+        
+        setTimeout(() => {
+          window.location.href = '/dashboard';
+        }, 800);
+      }, 600);
+    }
+  </script>
+</div></main></body></html>

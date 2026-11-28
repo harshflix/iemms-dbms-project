@@ -1,0 +1,578 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_blank" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#d8c3ad","surface-tint":"#ffb95f","tertiary-fixed-dim":"#4edea3","outline":"#a08e7a","on-primary":"#472a00","surface-bright":"#31394d","surface-container-highest":"#2d3449","on-error-container":"#ffdad6","on-primary-container":"#613b00","on-secondary-fixed":"#001f26","secondary-fixed-dim":"#4cd7f6","inverse-primary":"#855300","error":"#ffb4ab","on-tertiary-fixed":"#002113","on-secondary-fixed-variant":"#004e5c","surface-container-high":"#222a3d","on-tertiary":"#003824","error-container":"#93000a","on-secondary-container":"#00424e","secondary-fixed":"#acedff","tertiary-fixed":"#6ffbbe","primary":"#ffc174","primary-fixed-dim":"#ffb95f","surface-container-lowest":"#060e20","primary-fixed":"#ffddb8","surface-container":"#171f33","surface-container-low":"#131b2e","inverse-surface":"#dae2fd","surface":"#0b1326","primary-container":"#f59e0b","outline-variant":"#534434","tertiary":"#56e5a9","secondary-container":"#03b5d3","on-error":"#690005","tertiary-container":"#30c88f","on-background":"#dae2fd","on-secondary":"#003640","surface-dim":"#0b1326","on-surface":"#dae2fd","background":"#0b1326","inverse-on-surface":"#283044","on-tertiary-container":"#004e34","on-primary-fixed-variant":"#653e00","on-primary-fixed":"#2a1700","secondary":"#4cd7f6","on-tertiary-fixed-variant":"#005236","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-xs":"0.25rem","gutter":"0.75rem","space-md":"0.75rem","space-xl":"1.5rem","space-lg":"1rem","margin":"1rem","space-sm":"0.5rem"},fontFamily:{"headline-sm":["Space Grotesk"],"body-md":["Chivo"],"headline-lg-mobile":["Space Grotesk"],"label-sm":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"label-lg":["JetBrains Mono"],"body-sm":["Chivo"],"body-lg":["Chivo"],"headline-md":["Space Grotesk"],"label-md":["JetBrains Mono"]},fontSize:{"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["26px",{"lineHeight":"32px","fontWeight":"700"}],"label-sm":["10px",{"lineHeight":"14px","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"38px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"18px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><main class="w-full min-h-screen bg-surface flex flex-col justify-center items-center p-margin"><div class="flex flex-col w-full">
+<!-- INDUSTRIAL TELEMETRY TOP BAR -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant/30 px-space-md py-space-sm mb-space-lg shadow-sm">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-space-sm">
+<!-- Left: Engine & Environment Core -->
+<div class="flex items-center space-x-space-md min-w-0">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-primary-container text-headline-sm" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-wider">IEMMS <span class="text-primary-container">V3.45</span></span>
+</div>
+<div class="hidden sm:flex items-center space-x-space-xs font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-sm py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>SQLite 3.45.3 [PRAGMA foreign_keys = ON]</span>
+</div>
+<span class="hidden md:inline-flex items-center font-label-sm text-label-sm bg-surface-container-high text-secondary px-space-xs py-0.5 rounded">
+          WSGI FLASK 3.1.2 PROD
+        </span>
+</div>
+<!-- Center: Station Identifier & Live SCADA Sync -->
+<div class="flex items-center space-x-space-md">
+<div class="flex items-center space-x-space-xs font-label-sm text-label-sm bg-surface-container-high px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-secondary text-body-sm">desktop_windows</span>
+<span class="text-on-surface font-semibold tracking-wide">TERMINAL 04 — LOCAL SESSION</span>
+</div>
+<div class="flex items-center space-x-space-xs font-label-sm text-label-sm bg-surface-container-lowest text-tertiary px-space-sm py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="tracking-tight" id="scada-clock">P1-SCADA-09 [SYNC: 43ms]</span>
+</div>
+</div>
+<!-- Right: Security Grade & Physical Bay Spec -->
+<div class="flex items-center space-x-space-sm">
+<div class="text-right hidden lg:block">
+<div class="font-label-sm text-label-sm text-secondary-container font-semibold tracking-wider">TLS 1.3 | WERKZEUG PBKDF2</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">BAY 04: HEAVY MACHINING</div>
+</div>
+<div class="p-1 rounded bg-surface-container text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN OPERATOR CONSOLE CONTAINER -->
+<div class="max-w-7xl mx-auto w-full px-space-md pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- LEFT SECTION: AUTHENTICATION CONSOLE (7 COLUMNS) -->
+<section class="lg:col-span-7 flex flex-col space-y-space-md">
+<!-- Interactive Card Surface -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-xl relative overflow-hidden">
+<!-- Subtle Accent Glow Line -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-secondary to-tertiary"></div>
+<!-- Header & RBAC Specifier -->
+<div class="mb-space-md">
+<div class="inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm mb-space-xs tracking-wider">
+<span class="material-symbols-outlined text-body-sm">shield</span>
+<span>ROLE-BASED ACCESS CONTROL (RBAC) — 3NF SCHEMA</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Operator &amp; Staff Sign-In</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Authenticate with plant credentials to access supervisory telemetry, work order pipelines, and SQL diagnostics.
+            </p>
+</div>
+<!-- Quick Demo Role Presets (One-Click Auto-Fill) -->
+<div class="mb-space-lg bg-surface-container-lowest p-space-sm rounded-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-label-sm text-primary-container">speed</span>
+                ONE-CLICK SEEDED TEST PROFILES
+              </span>
+<span class="font-label-sm text-label-sm text-secondary">PROJECT PRESETS</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-xs"><!-- Admin Seed -->
+<button id="btn-preset-admin" class="preset-btn flex flex-col text-left p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-all group border border-transparent focus:outline-none" onclick="fillCredentials('admin', 'admin123', 'Plant 01 - Heavy Machining (Shop Floor B)', this)" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-label-md text-label-md text-primary font-bold group-hover:text-primary-fixed">ADMIN</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">L5</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface mt-0.5 font-semibold">admin / admin123</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Super Admin • DDL/DML</span>
+</button>
+<!-- Plant Manager Seed -->
+<button id="btn-preset-manager" class="preset-btn flex flex-col text-left p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-all group border border-transparent focus:outline-none" onclick="fillCredentials('manager', 'manager123', 'Plant 01 - Heavy Machining (Shop Floor B)', this)" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-label-md text-label-md text-secondary font-bold group-hover:text-secondary-fixed">MANAGER</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">L4</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface mt-0.5 font-semibold">manager / manager123</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Approvals • WO Dispatch</span>
+</button>
+<!-- Field Tech Seed -->
+<button id="btn-preset-tech" class="preset-btn flex flex-col text-left p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-all group border border-transparent focus:outline-none" onclick="fillCredentials('tech', 'tech123', 'Plant 02 - Assembly &amp; Robotics', this)" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-label-md text-label-md text-tertiary font-bold group-hover:text-tertiary-fixed">FIELD TECH</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">L3</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface mt-0.5 font-semibold">tech / tech123</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Parts Issue • Execution</span>
+</button></div>
+</div>
+<!-- Credential Authentication Form -->
+<form class="space-y-space-md" id="auth-form" onsubmit="handleLoginSubmit(event)">
+<!-- Field 1: Operator ID / Username -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1" for="username">
+<span class="material-symbols-outlined text-body-sm text-primary-container">badge</span>
+                  OPERATOR ID / USERNAME
+                </label>
+<span class="font-label-sm text-label-sm text-outline">TABLE: users.username</span>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">person</span>
+</div>
+<input class="w-full pl-10 pr-space-md py-space-sm bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded focus:outline-none focus:ring-1 focus:ring-primary-container transition-all" id="username" name="username" placeholder="e.g. raj.sharma or admin" required="" type="text">
+</div>
+</div>
+<!-- Field 2: Password / Security Hash -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1" for="password">
+<span class="material-symbols-outlined text-body-sm text-primary-container">key</span>
+                  SECURITY PASSPHRASE
+                </label>
+<span class="font-label-sm text-label-sm text-outline">Werkzeug pbkdf2:sha256</span>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">lock</span>
+</div>
+<input class="w-full pl-10 pr-12 py-space-sm bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded focus:outline-none focus:ring-1 focus:ring-primary-container transition-all" id="password" name="password" placeholder="••••••••••••" required="" type="password">
+<button class="absolute inset-y-0 right-0 pr-space-sm flex items-center text-on-surface-variant hover:text-on-surface" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-body-md" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Field 3: Assigned Facility Terminal -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase flex items-center gap-1" for="workstation">
+<span class="material-symbols-outlined text-body-sm text-secondary">factory</span>
+                  ASSIGNED WORKSTATION / FACILITY
+                </label>
+<span class="font-label-sm text-label-sm text-outline">FACILITY ROUTING</span>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">domain</span>
+</div>
+<select class="w-full pl-10 pr-space-md py-space-sm bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded focus:outline-none focus:ring-1 focus:ring-primary-container transition-all appearance-none cursor-pointer" id="workstation" name="workstation">
+<option value="Plant 01 - Heavy Machining (Shop Floor B)">Plant 01 - Heavy Machining (Shop Floor B)</option>
+<option value="Plant 02 - Assembly &amp; Robotics">Plant 02 - Assembly &amp; Robotics</option>
+<option value="Plant 03 - Thermal Utilities &amp; Boilers">Plant 03 - Thermal Utilities &amp; Boilers</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-space-sm flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-body-md">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Session Persistence & Hardware Token Options -->
+<div class="flex flex-wrap items-center justify-between gap-space-xs pt-1">
+<label class="flex items-center space-x-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-lowest text-primary-container focus:ring-0 focus:ring-offset-0 cursor-pointer accent-amber-500" id="remember-shift" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Keep Terminal Active for 12h Shift</span>
+</label>
+<button class="font-label-sm text-label-sm text-secondary hover:text-secondary-fixed flex items-center gap-1" onclick="triggerRfidScan()" type="button">
+<span class="material-symbols-outlined text-body-sm">contactless</span>
+<span>Hardware Token / RFID Sign-In</span>
+</button>
+</div>
+<!-- Notification Feedback Box -->
+<div class="hidden p-space-sm rounded font-label-sm text-label-sm bg-error-container text-error flex items-start gap-space-xs" id="auth-alert">
+<span class="material-symbols-outlined text-body-md">error</span>
+<div class="flex-1" id="auth-alert-message"></div>
+</div>
+<!-- Primary Action Button: Large Safety Amber Industrial CTA -->
+<div class="pt-space-xs">
+<button class="w-full h-12 bg-primary-container text-on-primary-fixed font-label-lg text-label-lg rounded hover:bg-surface-tint focus:outline-none focus:ring-2 focus:ring-primary shadow-lg flex items-center justify-center space-x-space-xs transition-all active:scale-[0.99]" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="tracking-wide">AUTHENTICATE &amp; LAUNCH DASHBOARD</span>
+<span class="font-label-sm text-label-sm opacity-80 pl-space-xs">[Enter]</span>
+</button>
+</div>
+<!-- Secondary Actions -->
+<div class="flex flex-wrap items-center justify-between pt-space-xs font-label-sm text-label-sm text-on-surface-variant"><button type="button" id="btn-request-id" class="hover:text-primary transition-colors flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant focus:outline-none" onclick="triggerRegistrationRequest()">
+<span class="material-symbols-outlined text-body-sm">person_add</span>
+<span>Request Operator ID (Admin Approval Required)</span>
+</button>
+<button type="button" id="btn-loto-bypass" class="text-error hover:text-error-container transition-colors flex items-center gap-1 font-label-sm text-label-sm focus:outline-none" onclick="triggerLotoBypass()">
+<span class="material-symbols-outlined text-body-sm">lock_clock</span>
+<span>LOTO / Emergency Bypass</span>
+</button></div>
+</form>
+</div>
+<!-- Terminal Quick Diagnostic Sparkstrip -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-wrap items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-tertiary text-body-sm">memory</span>
+<span>MEMORY: 14.8 MB RESIDENT</span>
+</div>
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-secondary text-body-sm">storage</span>
+<span>DISK: iemms.db (WAL Active)</span>
+</div>
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-primary text-body-sm">schedule</span>
+<span>UPTIME: 14d 06h 41m</span>
+</div>
+</div><!-- DIRECT MODULE QUICK NAVIGATION STRIP -->
+<div class="bg-surface-container-low rounded-xl p-space-md border border-outline-variant/30">
+  <div class="flex items-center justify-between mb-space-sm">
+    <div class="flex items-center space-x-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+      <span class="material-symbols-outlined text-primary-container text-body-md">apps</span>
+      <span>Direct Plant Module Shortcuts</span>
+    </div>
+    <span class="font-label-sm text-label-sm text-tertiary font-mono">BYPASS ACTIVE</span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-space-xs">
+    <button type="button" onclick="quickNavigate('/dashboard', 'Plant Engineering Dashboard')" class="flex flex-col items-center justify-center p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-primary-container transition-all group text-center">
+      <span class="material-symbols-outlined text-headline-sm text-primary mb-1 group-hover:scale-110 transition-transform">monitoring</span>
+      <span class="font-label-sm text-label-sm text-on-surface font-semibold">Dashboard</span>
+      <span class="font-body-sm text-[10px] text-on-surface-variant">Telemetry</span>
+    </button>
+    <button type="button" onclick="quickNavigate('/equipment', 'Equipment Registry &amp; Assets')" class="flex flex-col items-center justify-center p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-secondary transition-all group text-center">
+      <span class="material-symbols-outlined text-headline-sm text-secondary mb-1 group-hover:scale-110 transition-transform">precision_manufacturing</span>
+      <span class="font-label-sm text-label-sm text-on-surface font-semibold">Equipment</span>
+      <span class="font-body-sm text-[10px] text-on-surface-variant">3NF Assets</span>
+    </button>
+    <button type="button" onclick="quickNavigate('/work-orders', 'Work Order Execution')" class="flex flex-col items-center justify-center p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-tertiary transition-all group text-center">
+      <span class="material-symbols-outlined text-headline-sm text-tertiary mb-1 group-hover:scale-110 transition-transform">assignment_turned_in</span>
+      <span class="font-label-sm text-label-sm text-on-surface font-semibold">Work Orders</span>
+      <span class="font-body-sm text-[10px] text-on-surface-variant">Execution</span>
+    </button>
+    <button type="button" onclick="quickNavigate('/pm-schedules', 'Preventive Maintenance Schedules')" class="flex flex-col items-center justify-center p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-primary-fixed-dim transition-all group text-center">
+      <span class="material-symbols-outlined text-headline-sm text-primary-fixed-dim mb-1 group-hover:scale-110 transition-transform">calendar_month</span>
+      <span class="font-label-sm text-label-sm text-on-surface font-semibold">PM Plans</span>
+      <span class="font-body-sm text-[10px] text-on-surface-variant">Schedules</span>
+    </button>
+    <button type="button" onclick="quickNavigate('/sql-lab', 'DBMS SQL Lab &amp; Audit Stream')" class="flex flex-col items-center justify-center p-space-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 hover:border-secondary-container transition-all group text-center col-span-2 sm:col-span-1">
+      <span class="material-symbols-outlined text-headline-sm text-secondary-container mb-1 group-hover:scale-110 transition-transform">terminal</span>
+      <span class="font-label-sm text-label-sm text-on-surface font-semibold">SQL Lab</span>
+      <span class="font-body-sm text-[10px] text-on-surface-variant">Raw DB</span>
+    </button>
+  </div>
+</div>
+</section>
+<!-- RIGHT SECTION: DATABASE SECURITY, SCADA TELEMETRY & AUDIT STREAM (5 COLUMNS) -->
+<aside class="lg:col-span-5 flex flex-col space-y-space-md">
+<!-- Box 1: Database Identity & Guarantees -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-primary-container text-body-lg">database</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Data Integrity Guarantees</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high px-space-xs py-0.5 text-tertiary rounded">ACID OK</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+            SQLite 3.45.3 disk file <code class="text-primary font-label-sm">iemms.db</code> enforcing relational 3NF constraints.
+          </p>
+<!-- Schema Details Snippet -->
+<div class="bg-surface-container-lowest p-space-sm rounded font-label-sm text-label-sm text-on-surface space-y-1 mb-space-sm">
+<div class="text-secondary font-semibold">TABLE: users</div>
+<div class="text-on-surface-variant text-[11px] leading-tight">
+              (user_id PK, username UNIQUE, password_hash, role CHECK(role IN ('admin','manager','tech','viewer')), is_active DEFAULT 1, last_login_at)
+            </div>
+<div class="text-primary-container text-[11px] pt-1">
+              TRIGGER: trg_users_after_insert → maintenance_audit_log
+            </div>
+</div>
+<!-- Role Partitioning Matrix -->
+<div class="grid grid-cols-2 gap-space-xs font-label-sm text-label-sm">
+<div class="p-space-xs bg-surface-container-high rounded">
+<div class="text-primary font-bold">SUPER ADMIN</div>
+<div class="text-on-surface-variant text-[11px]">Full Schema DDL, Triggers, User Management</div>
+</div>
+<div class="p-space-xs bg-surface-container-high rounded">
+<div class="text-secondary font-bold">PLANT MANAGER</div>
+<div class="text-on-surface-variant text-[11px]">Approvals, WO Lifecycle, Resource Dispatch</div>
+</div>
+<div class="p-space-xs bg-surface-container-high rounded">
+<div class="text-tertiary font-bold">TECHNICIAN</div>
+<div class="text-on-surface-variant text-[11px]">Checklists, Part Issuance, Fault Logging</div>
+</div>
+<div class="p-space-xs bg-surface-container-high rounded">
+<div class="text-outline font-bold">VIEWER / AUDITOR</div>
+<div class="text-on-surface-variant text-[11px]">Read-Only Telemetry, Compliance Export</div>
+</div>
+</div>
+</div>
+<!-- Box 2: Plant Node Status Matrix -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-secondary text-body-lg">hub</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Plant Node Status Matrix</span>
+</div>
+<div class="flex items-center space-x-1 font-label-sm text-label-sm text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>48 ONLINE</span>
+</div>
+</div>
+<div class="space-y-space-xs">
+<!-- Node Row 1 -->
+<div class="flex items-center justify-between p-space-xs bg-surface-container-low rounded">
+<div class="flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface">P1-SCADA-09 (Machining)</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">1.42ms • SHARED LOCK</span>
+</div>
+<!-- Node Row 2 -->
+<div class="flex items-center justify-between p-space-xs bg-surface-container-low rounded">
+<div class="flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface">P2-ROBOTICS-03 (Assembly)</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">2.18ms • NORMAL</span>
+</div>
+<!-- Node Row 3 -->
+<div class="flex items-center justify-between p-space-xs bg-surface-container-low rounded">
+<div class="flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">P3-BOILER-FEED (Thermal)</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container font-mono">11.8ms • HIGH LOAD</span>
+</div>
+</div>
+<!-- Uptime Gauge Inline Telemetry -->
+<div class="mt-space-sm pt-space-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>SHIFT A SYSTEM AVAILABILITY</span>
+<span class="text-tertiary font-bold">99.94%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden flex">
+<div class="bg-tertiary h-full w-[99.94%]"></div>
+<div class="bg-error h-full w-[0.06%]"></div>
+</div>
+</div>
+</div>
+<!-- Box 3: Recent Security & Login Audit Stream -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-md flex-1">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-outline text-body-lg">receipt_long</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Live Terminal Audit Stream</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">BUFFER: 256</span>
+</div>
+<div class="bg-surface-container-lowest rounded p-space-sm font-label-sm text-[11px] font-mono space-y-1.5 max-h-48 overflow-y-auto">
+<div class="text-tertiary flex items-start space-x-1">
+<span class="text-on-surface-variant shrink-0">[14:28:02]</span>
+<span>AUTH_SUCCESS: user='raj.sharma' role='Manager' ip='192.168.1.104' bay='Shop Floor B'</span>
+</div>
+<div class="text-on-surface-variant flex items-start space-x-1">
+<span class="text-outline shrink-0">[14:15:22]</span>
+<span>SESSION_TIMEOUT: user='a.kowalski' session_duration='8.2h'</span>
+</div>
+<div class="text-secondary flex items-start space-x-1">
+<span class="text-on-surface-variant shrink-0">[13:58:11]</span>
+<span>TRIGGER_AUDIT: trg_users_after_insert verified [status=OK]</span>
+</div>
+<div class="text-primary-container flex items-start space-x-1">
+<span class="text-on-surface-variant shrink-0">[13:42:09]</span>
+<span>WAL_CHECKPOINT: 128 pages committed to iemms.db</span>
+</div>
+<div class="text-tertiary flex items-start space-x-1">
+<span class="text-on-surface-variant shrink-0">[13:30:00]</span>
+<span>HEALTH_PROBE: 9/9 unit tests passed in pytest suite</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- PERSISTENT DIAGNOSTIC TELEMETRY FOOTER -->
+<!-- WORKSTATION MODULE SELECTOR DIALOG MODAL -->
+<div id="module-launch-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm hidden">
+  <div class="bg-surface-container rounded-xl border border-outline-variant/40 shadow-xl max-w-lg w-full mx-space-md p-space-lg relative overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-secondary to-tertiary"></div>
+    <div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/30 mb-space-md">
+      <div class="flex items-center space-x-space-xs">
+        <span class="material-symbols-outlined text-tertiary text-headline-sm">verified</span>
+        <div>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Session Initialized</h3>
+          <p class="font-label-sm text-label-sm text-on-surface-variant" id="modal-auth-caption">Authenticated as Raj Sharma (Manager)</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeModuleModal()" class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container-high transition-colors">
+        <span class="material-symbols-outlined text-body-lg">close</span>
+      </button>
+    </div>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+      Select target plant module to enter with your authenticated session role:
+    </p>
+    <div class="space-y-space-xs mb-space-md">
+      <a href="/dashboard" class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors border border-outline-variant/20 group">
+        <div class="flex items-center space-x-space-sm">
+          <span class="material-symbols-outlined text-primary text-headline-sm group-hover:scale-110 transition-transform">monitoring</span>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface font-semibold">Plant Engineering Dashboard</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Supervisory telemetry &amp; live plant KPIs</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-primary-container">arrow_forward</span>
+      </a>
+      <a href="/equipment" class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors border border-outline-variant/20 group">
+        <div class="flex items-center space-x-space-sm">
+          <span class="material-symbols-outlined text-secondary text-headline-sm group-hover:scale-110 transition-transform">precision_manufacturing</span>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface font-semibold">Equipment Registry &amp; Assets</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">3NF database hierarchy &amp; machinery status</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-secondary">arrow_forward</span>
+      </a>
+      <a href="/work-orders" class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors border border-outline-variant/20 group">
+        <div class="flex items-center space-x-space-sm">
+          <span class="material-symbols-outlined text-tertiary text-headline-sm group-hover:scale-110 transition-transform">assignment_turned_in</span>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface font-semibold">Work Order Execution</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Dispatch, parts verification &amp; field labor</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-tertiary">arrow_forward</span>
+      </a>
+      <a href="/pm-schedules" class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors border border-outline-variant/20 group">
+        <div class="flex items-center space-x-space-sm">
+          <span class="material-symbols-outlined text-primary-fixed-dim text-headline-sm group-hover:scale-110 transition-transform">calendar_month</span>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface font-semibold">Preventive Maintenance Schedules</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Routine cycles, triggers &amp; compliance checklists</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-primary-fixed-dim">arrow_forward</span>
+      </a>
+      <a href="/sql-lab" class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors border border-outline-variant/20 group">
+        <div class="flex items-center space-x-space-sm">
+          <span class="material-symbols-outlined text-secondary-container text-headline-sm group-hover:scale-110 transition-transform">terminal</span>
+          <div>
+            <div class="font-label-md text-label-md text-on-surface font-semibold">DBMS SQL Lab &amp; Audit Stream</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Direct schema introspection &amp; query console</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-secondary-container">arrow_forward</span>
+      </a>
+    </div>
+    <div class="flex justify-end">
+      <button type="button" onclick="window.location.href='/dashboard'" class="px-space-md py-space-sm bg-primary-container text-on-primary-fixed font-label-md text-label-md rounded hover:bg-surface-tint font-semibold shadow transition-all">
+        Proceed to Primary Dashboard
+      </button>
+    </div>
+  </div>
+</div><footer class="w-full bg-surface-container-lowest py-space-sm px-space-md border-t border-outline-variant/30 mt-auto">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-1 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center space-x-space-sm">
+<span class="text-on-surface font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+          DATABASE: iemms.db (1.24 MB)
+        </span>
+<span class="text-outline">|</span>
+<span>PRAGMA foreign_keys = 1</span>
+<span class="text-outline">|</span>
+<span>WAL Mode</span>
+</div>
+<div class="flex items-center space-x-space-sm">
+<span>Flask WSGI Port: 5000</span>
+<span class="text-outline">|</span>
+<span class="text-tertiary font-semibold">9/9 Unit Tests Passed</span>
+<span class="text-outline">|</span>
+<span class="text-secondary">Latency: 1.42ms</span>
+</div>
+</div>
+</footer>
+<!-- CLIENT-SIDE MICRO-INTERACTIONS SCRIPT -->
+<script>
+    function fillCredentials(user, pass, workstationName) {
+      const uInput = document.getElementById('username');
+      const pInput = document.getElementById('password');
+      const wSelect = document.getElementById('workstation');
+      
+      if (uInput) uInput.value = user;
+      if (pInput) pInput.value = pass;
+      if (wSelect && workstationName) {
+        for (let i = 0; i < wSelect.options.length; i++) {
+          if (wSelect.options[i].value === workstationName) {
+            wSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      
+      const alertBox = document.getElementById('auth-alert');
+      if (alertBox) alertBox.classList.add('hidden');
+      
+      // Visual feedback pulse on the submit button
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.classList.add('ring-2', 'ring-primary');
+        setTimeout(() => submitBtn.classList.remove('ring-2', 'ring-primary'), 400);
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const pInput = document.getElementById('password');
+      const eyeIcon = document.getElementById('eye-icon');
+      if (!pInput || !eyeIcon) return;
+      
+      if (pInput.type === 'password') {
+        pInput.type = 'text';
+        eyeIcon.textContent = 'visibility_off';
+      } else {
+        pInput.type = 'password';
+        eyeIcon.textContent = 'visibility';
+      }
+    }
+
+    function triggerRfidScan() {
+      const alertBox = document.getElementById('auth-alert');
+      const alertMsg = document.getElementById('auth-alert-message');
+      if (!alertBox || !alertMsg) return;
+      
+      alertBox.classList.remove('hidden', 'bg-error-container', 'text-error');
+      alertBox.classList.add('bg-surface-container-high', 'text-secondary');
+      alertMsg.textContent = 'RFID Reader Active: Present certified NFC Plant Badge to Terminal 04 scanner.';
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const alertBox = document.getElementById('auth-alert');
+      const alertMsg = document.getElementById('auth-alert-message');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (!u || !p) {
+        if (alertBox && alertMsg) {
+          alertBox.classList.remove('hidden', 'bg-surface-container-high', 'text-secondary');
+          alertBox.classList.add('bg-error-container', 'text-error');
+          alertMsg.textContent = 'AUTHENTICATION_FAILED: Operator ID and security passphrase are required.';
+        }
+        return;
+      }
+
+      // Indicate loading
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <span class="material-symbols-outlined animate-spin text-headline-sm">sync</span>
+          <span class="tracking-wide">VERIFYING PBKDF2 HASH &amp; RBAC PERMISSIONS...</span>
+        `;
+      }
+
+      setTimeout(() => {
+        if (alertBox && alertMsg) {
+          alertBox.classList.remove('hidden', 'bg-error-container', 'text-error');
+          alertBox.classList.add('bg-surface-container-high', 'text-tertiary');
+          alertMsg.innerHTML = `AUTH_GRANTED: Session initialized for <strong>${u}</strong>. Launching telemetry pipeline...`;
+        }
+        
+        setTimeout(() => {
+          window.location.href = '/dashboard';
+        }, 800);
+      }, 600);
+    }
+
+    // Keep live SCADA sync clock ticking
+    setInterval(() => {
+      const el = document.getElementById('scada-clock');
+      if (el) {
+        const ms = Math.floor(38 + Math.random() * 8);
+        el.textContent = `P1-SCADA-09 [SYNC: ${ms}ms]`;
+      }
+    }, 3000);
+  </script>
+</div></main>
+
+</body></html>

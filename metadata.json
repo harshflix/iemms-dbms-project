@@ -1,0 +1,6 @@
+{
+  "name": "IEMMS — Industrial Equipment & Maintenance Management System",
+  "description": "Plant engineering telemetry, 3NF equipment registry, work order execution, preventive maintenance scheduling, and live SQLite DBMS diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

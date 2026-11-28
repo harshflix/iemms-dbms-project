@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed-dim": "#4cd7f6",
+          "surface-bright": "#31394d",
+          "tertiary-fixed": "#6ffbbe",
+          "surface-container-high": "#222a3d",
+          "secondary": "#4cd7f6",
+          "on-primary-fixed-variant": "#653e00",
+          "on-error-container": "#ffdad6",
+          "primary-fixed-dim": "#ffb95f",
+          "surface-tint": "#ffb95f",
+          "surface-container": "#171f33",
+          "primary": "#ffc174",
+          "on-tertiary-container": "#004e34",
+          "surface-variant": "#2d3449",
+          "inverse-primary": "#855300",
+          "primary-container": "#f59e0b",
+          "surface": "#0b1326",
+          "on-surface": "#dae2fd",
+          "surface-container-highest": "#2d3449",
+          "primary-fixed": "#ffddb8",
+          "tertiary": "#56e5a9",
+          "on-surface-variant": "#d8c3ad",
+          "on-tertiary-fixed": "#002113",
+          "error-container": "#93000a",
+          "surface-container-low": "#131b2e",
+          "secondary-fixed": "#acedff",
+          "on-primary-fixed": "#2a1700",
+          "on-secondary-fixed": "#001f26",
+          "on-background": "#dae2fd",
+          "tertiary-fixed-dim": "#4edea3",
+          "on-primary-container": "#613b00",
+          "inverse-on-surface": "#283044",
+          "on-error": "#690005",
+          "background": "#0b1326",
+          "on-secondary-container": "#00424e",
+          "error": "#ffb4ab",
+          "secondary-container": "#03b5d3",
+          "surface-dim": "#0b1326",
+          "on-secondary-fixed-variant": "#004e5c",
+          "tertiary-container": "#30c88f",
+          "surface-container-lowest": "#060e20",
+          "outline": "#a08e7a",
+          "on-primary": "#472a00",
+          "on-tertiary-fixed-variant": "#005236",
+          "outline-variant": "#534434",
+          "on-secondary": "#003640",
+          "inverse-surface": "#dae2fd",
+          "on-tertiary": "#003824"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "0.75rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "1rem",
+          "space-xl": "1.5rem",
+          "gutter": "0.75rem",
+          "space-lg": "1rem"
+        },
+        "fontFamily": {
+          "label-md": [
+            "JetBrains Mono"
+          ],
+          "body-sm": [
+            "Chivo"
+          ],
+          "headline-lg": [
+            "Space Grotesk"
+          ],
+          "body-md": [
+            "Chivo"
+          ],
+          "headline-sm": [
+            "Space Grotesk"
+          ],
+          "headline-lg-mobile": [
+            "Space Grotesk"
+          ],
+          "headline-md": [
+            "Space Grotesk"
+          ],
+          "label-lg": [
+            "JetBrains Mono"
+          ],
+          "label-sm": [
+            "JetBrains Mono"
+          ],
+          "body-lg": [
+            "Chivo"
+          ]
+        },
+        "fontSize": {
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "38px",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg-mobile": [
+            "26px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "14px",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-4 px-3 shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="flex flex-col gap-4"><div class="px-3 pt-2"><div class="flex items-center gap-2 mb-1.5"><div class="w-3 h-3 rounded-full bg-primary-container animate-pulse"></div><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold uppercase">IEMMS v3.45</span></div><div class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container-highest text-secondary font-label-sm text-label-sm tracking-wide"><span class="material-symbols-outlined text-[12px] mr-1 text-secondary">database</span>SQLite 3.45.3 [FK: ON]</div></div><nav class="flex flex-col gap-1 mt-2" data-active-classes="bg-primary-container text-on-primary-container font-label-md rounded-lg"><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="dashboard" href="#"><div class="flex items-center gap-3"><span>Dashboard</span></div><span class="px-1.5 py-0.2 rounded-lg bg-surface-container-high text-tertiary font-label-sm text-label-sm">LIVE</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="equipment-registry" href="#"><div class="flex items-center gap-3"><span>Equipment Registry</span></div><span class="px-1.5 py-0.2 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">142</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="work-orders" href="#"><div class="flex items-center gap-3"><span>Work Orders</span></div><span class="px-1.5 py-0.2 rounded-lg bg-error-container text-error font-label-sm text-label-sm">6 CRIT</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2.5 transition-colors bg-primary-container text-on-primary-container font-label-md rounded-lg" data-path="pm-schedules" href="#"><div class="flex items-center gap-3"><span>PM Schedules</span></div><span class="px-1.5 py-0.2 rounded-lg bg-surface-container-high text-primary-fixed-dim font-label-sm text-label-sm">18 DUE</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="inventory-and-parts" href="#"><div class="flex items-center gap-3"><span>Inventory &amp; Parts</span></div></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="organization-and-teams" href="#"><div class="flex items-center gap-3"><span>Organization &amp; Teams</span></div></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" data-path="dbms-sql-lab" href="#"><div class="flex items-center gap-3"><span>DBMS SQL Lab</span></div><span class="px-1.5 py-0.2 rounded-lg bg-secondary-container/20 text-secondary font-label-sm text-label-sm">RAW</span></a></nav></div><div class="px-3 py-3 rounded-lg bg-surface-container-lowest flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Core Telemetry</span><span class="font-label-sm text-label-sm text-tertiary">42ms</span></div><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-tertiary"></div><span class="font-label-sm text-label-sm text-on-surface">NODE: P1-SCADA-09</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-low/95 backdrop-blur-xl z-40 flex items-center justify-between px-6 shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-4 flex-1 max-w-xl"><div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg w-full"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">search</span><span class="font-body-sm text-body-sm text-on-surface-variant select-none">Search assets, work orders, telemetry...</span><span class="ml-auto font-label-sm text-label-sm bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant">CTRL+K</span></div><div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg shrink-0"><span class="material-symbols-outlined text-[18px] text-primary">factory</span><span class="font-label-md text-label-md text-on-surface">Plant 01 - Heavy Machining</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span></div></div><div class="flex items-center gap-4 shrink-0"><div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Live Sync</span></div><button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-label-lg hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>New Work Order</span></button><div class="relative flex items-center justify-center p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></div><div class="flex items-center gap-3 pl-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Raj Sharma</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Maintenance Lead</span></div></div></div></header><main class="relative pt-16 w-full bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-6 flex flex-col gap-6 max-w-[1720px] mx-auto w-full">
+<!-- Top View Telemetry & DBMS Schema Metadata Banner -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-start lg:items-center gap-3">
+<div class="p-2 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">view_timeline</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Preventive Maintenance Schedules &amp; Automation</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase tracking-wide">AUTO-CRON ACTIVE</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-outline">database</span>
+<span>Backed by view: <span class="text-secondary font-semibold">vw_overdue_maintenance</span> &amp; table: <span class="text-primary font-semibold">maintenance_schedules</span> (FK → equipment_id, assigned_tech_id)</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end lg:self-center">
+<div class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-tertiary">TRIGGERS: COMPILED [0 DRIFT]</span>
+</div>
+<div class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+<span class="font-label-sm text-label-sm">EVAL: 60s INTERVAL</span>
+</div>
+</div>
+</div>
+<!-- Section 1: Top Metrics Bar / Schedule Analytics -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Metric 1: Total Active Schedules -->
+<div class="p-4 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Total Active Schedules</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">calendar_month</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-label-lg text-headline-lg font-bold text-on-surface font-headline-lg">32</span>
+<span class="font-label-md text-label-md text-secondary">Defined PMs</span>
+</div>
+<div class="mt-3 pt-3 flex items-center justify-between text-on-surface-variant bg-surface-container-lowest/60 px-2 py-1.5 rounded-lg">
+<span class="font-label-sm text-label-sm">Recurrence Scope</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">14d • 30d • 45d • 90d</span>
+</div>
+</div>
+<!-- Metric 2: Overdue PMs -->
+<div class="p-4 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-error-container/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error">Overdue PMs</span>
+<span class="material-symbols-outlined text-[18px] text-error">warning</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-label-lg text-headline-lg font-bold text-error font-headline-lg">3</span>
+<span class="font-label-md text-label-md text-error">Overdue</span>
+<span class="px-1.5 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm animate-pulse ml-auto font-semibold">ACTION REQ</span>
+</div>
+<div class="mt-3 pt-3 flex items-center justify-between text-on-surface-variant bg-surface-container-lowest/60 px-2 py-1.5 rounded-lg">
+<span class="font-label-sm text-label-sm text-error">Max Deviation: -3 Days</span>
+<span class="font-label-sm text-label-sm text-error font-semibold">Haas VF-4SS + Denison</span>
+</div>
+</div>
+<!-- Metric 3: Due in Next 7 Days -->
+<div class="p-4 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-primary-container/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Due in Next 7 Days</span>
+<span class="material-symbols-outlined text-[18px] text-primary">pending_actions</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-label-lg text-headline-lg font-bold text-primary font-headline-lg">5</span>
+<span class="font-label-md text-label-md text-primary">Approaching</span>
+<span class="px-1.5 py-0.5 rounded-lg bg-surface-container-highest text-primary-fixed-dim font-label-sm text-label-sm ml-auto">P1 • P2 Prioritized</span>
+</div>
+<div class="mt-3 pt-3 flex items-center justify-between text-on-surface-variant bg-surface-container-lowest/60 px-2 py-1.5 rounded-lg">
+<span class="font-label-sm text-label-sm">Next Trigger</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Tomorrow (08:00 UTC)</span>
+</div>
+</div>
+<!-- Metric 4: On-Track / Compliant -->
+<div class="p-4 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary">On-Track / Compliant</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">verified</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-label-lg text-headline-lg font-bold text-tertiary font-headline-lg">24</span>
+<span class="font-label-md text-label-md text-tertiary">Nominal</span>
+<span class="px-1.5 py-0.5 rounded-lg bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm ml-auto font-semibold">75% ON-TIME</span>
+</div>
+<div class="mt-3 pt-3 flex items-center justify-between text-on-surface-variant bg-surface-container-lowest/60 px-2 py-1.5 rounded-lg">
+<span class="font-label-sm text-label-sm">Compliance Target</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">&gt; 90.0% Operational</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Operational Controls & Filter Toolbar -->
+<div class="p-4 rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-4">
+<!-- Top Row: Segmented Cadence Filter Tabs + Action Buttons -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+<!-- Filter Tabs -->
+<div class="flex items-center gap-1 overflow-x-auto bg-surface-container-lowest p-1 rounded-lg">
+<button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold flex items-center gap-1.5 transition-colors">
+<span>All</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-surface-container-lowest/30 text-on-primary-container text-label-sm font-label-sm">32</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg text-error hover:bg-surface-container hover:text-error transition-colors font-label-sm text-label-sm flex items-center gap-1.5">
+<span>Overdue</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-error-container text-error text-label-sm font-label-sm font-semibold">3</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-1.5">
+<span>Due This Week</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-surface-container-high text-primary-fixed-dim text-label-sm font-label-sm">5</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-1.5">
+<span>Monthly (14)</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-1.5">
+<span>Quarterly (8)</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-sm text-label-sm flex items-center gap-1.5">
+<span>Paused/Inactive (2)</span>
+</button>
+</div>
+<!-- Action CTAs -->
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-10 px-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-secondary flex items-center gap-2 font-label-md text-label-md transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Run Batch Schedule Automation</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold flex items-center gap-2 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New PM Schedule</span>
+</button>
+</div>
+</div>
+<!-- Bottom Row: Filter Dropdowns & Live Search Field -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2">
+<!-- Search Input -->
+<div class="md:col-span-6 lg:col-span-7 flex items-center bg-surface-container-lowest px-3 py-2 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent text-on-surface font-body-sm text-body-sm w-full focus:outline-none placeholder:text-on-surface-variant" placeholder="Search task title, equipment tag, assigned technician..." type="text"/>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded ml-2 shrink-0">CTRL+F</span>
+</div>
+<!-- Department Filter -->
+<div class="md:col-span-3 lg:col-span-3 flex items-center justify-between bg-surface-container-lowest px-3 py-2 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="material-symbols-outlined text-[16px] text-primary">domain</span>
+<span class="font-label-sm text-label-sm text-on-surface truncate">Dept: All Departments</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+<!-- Priority Filter -->
+<div class="md:col-span-3 lg:col-span-2 flex items-center justify-between bg-surface-container-lowest px-3 py-2 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="material-symbols-outlined text-[16px] text-error">flag</span>
+<span class="font-label-sm text-label-sm text-on-surface truncate">Priority: All Priorities</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Main Interactive PM Schedules Table / Registry -->
+<div class="rounded-xl bg-surface-container-low shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header Status Strip -->
+<div class="px-5 py-3 bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">tune</span>
+<span class="font-headline-sm text-headline-sm text-on-surface text-[15px] font-semibold">Active Schedules Execution Matrix</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">5 of 32 displaying</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SORT: <span class="text-on-surface">next_due_date ASC (Urgency First)</span></span>
+</div>
+</div>
+<!-- Responsive Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-4">Schedule ID &amp; Task Title</th>
+<th class="py-3 px-4">Target Equipment &amp; Dept</th>
+<th class="py-3 px-4">Cadence</th>
+<th class="py-3 px-4">Last Performed</th>
+<th class="py-3 px-4">Next Due &amp; Status</th>
+<th class="py-3 px-4">Priority</th>
+<th class="py-3 px-4">Technician</th>
+<th class="py-3 px-4 text-right">Automation Pipeline</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-body-sm text-body-sm text-on-surface">
+<!-- ROW 1: OVERDUE - Critical (SCH-004) -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-2 h-2 rounded-full bg-error mt-1.5 animate-pulse shrink-0"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-error font-semibold">SCH-004</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-error-container text-error font-label-sm text-label-sm font-semibold">OVERDUE</span>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface mt-0.5 max-w-sm">Spindle Lubrication &amp; Bearings Runout Inspection</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span>TYPE: ISO VG 68 Syn</span>
+<span>•</span>
+<span>TOL: ±0.003mm</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-secondary font-semibold">EQ-CNC-01</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">open_in_new</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Haas 5-Axis VF-4SS</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Machining A • Bay 03</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Every 14 Days</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bi-weekly Cadence</span>
+<div class="w-20 bg-surface-container-highest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-error h-full w-full"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">May 08, 2025</span>
+<span class="font-label-sm text-label-sm text-error">17 days ago</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">WO-9831 [CLOSED]</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-error font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">error</span>
+<span>May 22, 2025</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-error font-label-sm text-label-sm font-semibold w-fit mt-1">
+                    -3 Days Overdue
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">SLA Breach: +48h</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-error font-label-sm text-label-sm font-semibold w-fit">
+                    P1 - CRITICAL
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Safety Lockout</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-label-sm text-label-sm font-semibold">
+                    RS
+                  </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Raj Sharma</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">EMP-402 • Lvl 3</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex flex-col items-end gap-1.5">
+<button class="h-9 px-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>1-Click Gen WO</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[11px]">Calls trg_wo_after_insert &amp; next_due +14d</span>
+</div>
+</td>
+</tr>
+<!-- ROW 2: OVERDUE - Urgent (SCH-012) -->
+<tr class="bg-surface-container hover:bg-surface-container-high transition-colors group">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-2 h-2 rounded-full bg-error mt-1.5 shrink-0"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-error font-semibold">SCH-012</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-error-container text-error font-label-sm text-label-sm font-semibold">OVERDUE</span>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface mt-0.5 max-w-sm">Hydraulic Fluid Pressure &amp; Filter Pack Change</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span>FLOW: 120 L/min</span>
+<span>•</span>
+<span>FILTER: 10 Micron Beta</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-secondary font-semibold">EQ-HYD-04</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">open_in_new</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Denison 200T Stamping Press</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Forming • Press Line 2</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Every 30 Days</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Monthly Cadence</span>
+<div class="w-20 bg-surface-container-highest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-error h-full w-[106%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Apr 23, 2025</span>
+<span class="font-label-sm text-label-sm text-error">32 days ago</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">WO-9742 [CLOSED]</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-error font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">alarm</span>
+<span>May 23, 2025</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-error font-label-sm text-label-sm font-semibold w-fit mt-1">
+                    -2 Days Overdue
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Delta: 48.2 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-error font-label-sm text-label-sm font-semibold w-fit">
+                    P1 - URGENT
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">High Thermal Load</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-label-sm text-label-sm font-semibold">
+                    SA
+                  </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Sarah Ahmed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">EMP-508 • Lvl 3</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex flex-col items-end gap-1.5">
+<button class="h-9 px-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>1-Click Gen WO</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[11px]">Triggers reserve part FLT-HYD-99</span>
+</div>
+</td>
+</tr>
+<!-- ROW 3: DUE SOON - Tomorrow (SCH-019) -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0 animate-ping"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary font-semibold">SCH-019</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold">DUE SOON</span>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface mt-0.5 max-w-sm">6-Axis Articulation Harmonic Calibration</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span>GEAR: HarmonicDrive SHG</span>
+<span>•</span>
+<span>LASER ZERO: OK</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-secondary font-semibold">EQ-ROB-02</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">open_in_new</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">KUKA KR-16 Robotic Arm</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Assembly Bay • Cell 4</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Every 45 Days</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mid-Cycle PM</span>
+<div class="w-20 bg-surface-container-highest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full w-[97%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Apr 11, 2025</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">44 days ago</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">WO-9680 [CLOSED]</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-primary font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Tomorrow</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold w-fit mt-1">
+                    Due in 18 hrs
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Window: 08:00 - 12:00</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold w-fit">
+                    P2 - HIGH
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Production Critical</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-label-sm text-label-sm font-semibold">
+                    AK
+                  </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">A. Kowalski</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">EMP-312 • Robotics</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex flex-col items-end gap-1.5">
+<button class="h-9 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex items-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">add_task</span>
+<span>Queue Work Order</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[11px]">Auto-assigns to A. Kowalski</span>
+</div>
+</td>
+</tr>
+<!-- ROW 4: SCHEDULED - Nominal (SCH-027) -->
+<tr class="bg-surface-container hover:bg-surface-container-high transition-colors group">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-tertiary font-semibold">SCH-027</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">SCHEDULED</span>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface mt-0.5 max-w-sm">Air Intake Desiccant &amp; Rotary Screw Inspection</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span>MEDIA: Silica Bead</span>
+<span>•</span>
+<span>DELTA-P: 0.18 bar</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-secondary font-semibold">EQ-CMP-09</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">open_in_new</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Ingersoll Rand R160n-NE</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Utilities • Compressor Rm</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Every 90 Days</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Quarterly PM</span>
+<div class="w-20 bg-surface-container-highest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full w-[84%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Mar 10, 2025</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">76 days ago</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">WO-9490 [CLOSED]</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-tertiary font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>June 08, 2025</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-tertiary font-label-sm text-label-sm font-semibold w-fit mt-1">
+                    In 14 Days • Nominal
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Zero pressure drops</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold w-fit">
+                    P3 - MEDIUM
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Redundant Unit</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-label-sm text-label-sm font-semibold">
+                    TA
+                  </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">T. Alvarez</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">EMP-419 • Plant Utility</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors" title="Pause Schedule" type="button">
+<span class="material-symbols-outlined text-[18px]">pause</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Parameters" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors" title="View Audit Logs" type="button">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 5: SCHEDULED - Nominal (SCH-031) -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-2.5">
+<div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 shrink-0"></div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-tertiary font-semibold">SCH-031</span>
+<span class="px-1.5 py-0.2 rounded-lg bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">SCHEDULED</span>
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface mt-0.5 max-w-sm">Overhead Conveyor Chain Tension &amp; Drive Pinion Alignment</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1.5">
+<span>TENSION: 420 N</span>
+<span>•</span>
+<span>LUBE: Heavy Graphite</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-secondary font-semibold">EQ-CVR-07</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">open_in_new</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Automated Overhead Conveyor</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Logistics • Sortation Hall</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Every 60 Days</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bi-monthly Cadence</span>
+<div class="w-20 bg-surface-container-highest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full w-[53%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Apr 23, 2025</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">32 days ago</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">WO-9721 [CLOSED]</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-tertiary font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>June 22, 2025</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-tertiary font-label-sm text-label-sm font-semibold w-fit mt-1">
+                    In 28 Days • Nominal
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Run hours: 812 hrs</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex flex-col">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold w-fit">
+                    P3 - ROUTINE
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Planned Window</span>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-lowest flex items-center justify-center text-outline font-label-sm text-label-sm">
+                    --
+                  </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant italic">Unassigned</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rotational Pool</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="h-8 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-secondary font-label-sm text-label-sm font-semibold flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">person_add</span>
+<span>Assign Tech</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors" title="Edit Parameters" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Metadata -->
+<div class="px-5 py-3 bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-3 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-2">
+<span>Showing rows 1-5 of 32 total registered PM schedules</span>
+<span class="text-outline">•</span>
+<span class="text-tertiary">Indexed via idx_schedules_next_due</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface-variant disabled:opacity-40 cursor-not-allowed">Previous</button>
+<span class="px-2 py-1 rounded-lg bg-surface-container text-on-surface font-semibold">1</span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors">2</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors">3</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Section 4: Bottom Dual Diagnostics & Automation Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Card: Preventive Maintenance Horizon (Next 30 Days Timeline / Gantt) -->
+<div class="lg:col-span-7 p-5 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-primary">calendar_view_week</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[16px] block">Preventive Maintenance Horizon (Next 30 Days)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Continuous distribution of forecasted recurring tasks across rolling weeks</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-lowest text-secondary font-label-sm text-label-sm">30d FORECAST</span>
+</div>
+</div>
+<!-- Visual Horizon Calendar / Gantt Bars -->
+<div class="flex flex-col gap-3 my-2">
+<!-- Horizon Header (Weeks) -->
+<div class="grid grid-cols-4 gap-2 text-center font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider pb-1 bg-surface-container-lowest/50 p-2 rounded-lg">
+<div class="flex flex-col">
+<span class="font-semibold text-error">Week 1 (Current)</span>
+<span class="text-[10px] text-on-surface-variant">May 25 - May 31</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-primary">Week 2</span>
+<span class="text-[10px] text-on-surface-variant">Jun 01 - Jun 07</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-tertiary">Week 3</span>
+<span class="text-[10px] text-on-surface-variant">Jun 08 - Jun 14</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-tertiary">Week 4</span>
+<span class="text-[10px] text-on-surface-variant">Jun 15 - Jun 21</span>
+</div>
+</div>
+<!-- Gantt Task Row 1: Overdue Task SCH-004 -->
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-error font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+<span>SCH-004 Spindle Bearings Runout</span>
+</span>
+<span class="text-error font-semibold">LATE (-3d)</span>
+</div>
+<div class="grid grid-cols-4 gap-2 h-3.5 bg-surface-container-high rounded-full overflow-hidden p-0.5">
+<div class="h-full bg-error rounded-full col-span-1 shadow-[0_0_8px_rgba(255,180,171,0.5)]"></div>
+<div class="col-span-3"></div>
+</div>
+</div>
+<!-- Gantt Task Row 2: Overdue Task SCH-012 -->
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-error font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span>SCH-012 Hydraulic Fluid Pressure &amp; Filter Pack</span>
+</span>
+<span class="text-error font-semibold">LATE (-2d)</span>
+</div>
+<div class="grid grid-cols-4 gap-2 h-3.5 bg-surface-container-high rounded-full overflow-hidden p-0.5">
+<div class="h-full bg-error rounded-full col-span-1"></div>
+<div class="col-span-3"></div>
+</div>
+</div>
+<!-- Gantt Task Row 3: Tomorrow SCH-019 -->
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-primary font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span>SCH-019 6-Axis Harmonic Calibration</span>
+</span>
+<span class="text-primary font-semibold">TMRW (18h)</span>
+</div>
+<div class="grid grid-cols-4 gap-2 h-3.5 bg-surface-container-high rounded-full overflow-hidden p-0.5">
+<div class="h-full bg-primary rounded-full col-span-1"></div>
+<div class="col-span-3"></div>
+</div>
+</div>
+<!-- Gantt Task Row 4: Week 3 Task SCH-027 -->
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>SCH-027 Air Intake Desiccant &amp; Rotary Screw</span>
+</span>
+<span class="text-tertiary font-semibold">In 14 Days</span>
+</div>
+<div class="grid grid-cols-4 gap-2 h-3.5 bg-surface-container-high rounded-full overflow-hidden p-0.5">
+<div class="col-span-2"></div>
+<div class="h-full bg-tertiary rounded-full col-span-1"></div>
+<div class="col-span-1"></div>
+</div>
+</div>
+<!-- Gantt Task Row 5: Week 4 Task SCH-031 -->
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>SCH-031 Overhead Conveyor Tension &amp; Drive Pinion</span>
+</span>
+<span class="text-tertiary font-semibold">In 28 Days</span>
+</div>
+<div class="grid grid-cols-4 gap-2 h-3.5 bg-surface-container-high rounded-full overflow-hidden p-0.5">
+<div class="col-span-3"></div>
+<div class="h-full bg-tertiary rounded-full col-span-1"></div>
+</div>
+</div>
+</div>
+<!-- Timeline Legend -->
+<div class="flex items-center justify-between pt-3 text-on-surface-variant font-label-sm text-label-sm border-t-0 bg-surface-container px-3 py-2 rounded-lg">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-error"></span>
+<span>Overdue (Breach)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-primary"></span>
+<span>Imminent (&lt;7d)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-tertiary"></span>
+<span>Nominal Window</span>
+</div>
+</div>
+<span class="font-semibold text-secondary">Peak Load: Week 3 (8 PMs)</span>
+</div>
+</div>
+<!-- Right Card: Relational Schema & Trigger Guarantees (DBMS Lab Context) -->
+<div class="lg:col-span-5 p-5 rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">terminal</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[16px]">Relational Schema &amp; Trigger Guarantees</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase">SQLite 3.45</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            Automated schedule incrementation runs inside an isolated atomic transaction, strictly preventing schedule drift and duplicate maintenance generation.
+          </p>
+<!-- Code Snippet: View Definition -->
+<div class="rounded-lg bg-surface-container-lowest p-3 font-label-sm text-label-sm flex flex-col gap-1.5 text-on-surface-variant overflow-x-auto shadow-inner mb-3">
+<div class="flex items-center justify-between text-[11px] text-secondary border-b-0 pb-1">
+<span>SQL VIEW: vw_overdue_maintenance</span>
+<span class="text-tertiary">STRICT / DETERMINISTIC</span>
+</div>
+<pre class="text-[12px] leading-relaxed text-on-surface font-label-sm"><code><span class="text-primary font-semibold">SELECT</span> s.schedule_id, s.task_title, s.equipment_id,
+  <span class="text-primary font-semibold">CASE</span>
+    <span class="text-primary font-semibold">WHEN</span> s.next_due_date &lt; date(<span class="text-secondary">'now'</span>) <span class="text-primary font-semibold">THEN</span> <span class="text-error">'OVERDUE'</span>
+    <span class="text-primary font-semibold">WHEN</span> s.next_due_date &lt;= date(<span class="text-secondary">'now'</span>, <span class="text-secondary">'+7 days'</span>) <span class="text-primary font-semibold">THEN</span> <span class="text-primary">'DUE_SOON'</span>
+    <span class="text-primary font-semibold">ELSE</span> <span class="text-tertiary">'SCHEDULED'</span>
+  <span class="text-primary font-semibold">END</span> <span class="text-primary font-semibold">AS</span> computed_status
+<span class="text-primary font-semibold">FROM</span> maintenance_schedules s;</code></pre>
+</div>
+<!-- Code Snippet: 1-Click Generation Trigger Guarantee -->
+<div class="rounded-lg bg-surface-container-lowest p-3 font-label-sm text-label-sm flex flex-col gap-1.5 text-on-surface-variant overflow-x-auto shadow-inner">
+<div class="flex items-center justify-between text-[11px] text-primary pb-1">
+<span>TRANSACTION: 1-Click Atomic Gen &amp; Reschedule</span>
+<span class="text-secondary">ACID COMPLIANT</span>
+</div>
+<pre class="text-[12px] leading-relaxed text-on-surface font-label-sm"><code><span class="text-primary font-semibold">BEGIN TRANSACTION;</span>
+<span class="text-primary font-semibold">INSERT INTO</span> work_orders (wo_num, schedule_id, equip_id, type)
+<span class="text-primary font-semibold">VALUES</span> (<span class="text-secondary">'WO-'</span> || hex(randomblob(4)), :sch_id, :eq_id, <span class="text-secondary">'PREVENTIVE'</span>);
+
+<span class="text-primary font-semibold">UPDATE</span> maintenance_schedules
+<span class="text-primary font-semibold">SET</span> next_due_date = date(next_due_date, <span class="text-secondary">'+'</span> || frequency_days || <span class="text-secondary">' days'</span>),
+    last_performed_date = date(<span class="text-secondary">'now'</span>)
+<span class="text-primary font-semibold">WHERE</span> schedule_id = :sch_id;
+<span class="text-primary font-semibold">COMMIT;</span></code></pre>
+</div>
+</div>
+<!-- Bottom Guarantee Badges -->
+<div class="grid grid-cols-2 gap-2 mt-4">
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">lock</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Zero Interval Drift</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">Calculated from previous due</span>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">cable</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Foreign Key Cascades</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">equipment_id ON RESTRICT</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

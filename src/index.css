@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-secondary-fixed-dim: #4cd7f6;
+  --color-surface-bright: #31394d;
+  --color-tertiary-fixed: #6ffbbe;
+  --color-surface-container-high: #222a3d;
+  --color-secondary: #4cd7f6;
+  --color-on-primary-fixed-variant: #653e00;
+  --color-on-error-container: #ffdad6;
+  --color-primary-fixed-dim: #ffb95f;
+  --color-surface-tint: #ffb95f;
+  --color-surface-container: #171f33;
+  --color-primary: #ffc174;
+  --color-on-tertiary-container: #004e34;
+  --color-surface-variant: #2d3449;
+  --color-inverse-primary: #855300;
+  --color-primary-container: #f59e0b;
+  --color-surface: #0b1326;
+  --color-on-surface: #dae2fd;
+  --color-surface-container-highest: #2d3449;
+  --color-primary-fixed: #ffddb8;
+  --color-tertiary: #56e5a9;
+  --color-on-surface-variant: #d8c3ad;
+  --color-on-tertiary-fixed: #002113;
+  --color-error-container: #93000a;
+  --color-surface-container-low: #131b2e;
+  --color-secondary-fixed: #acedff;
+  --color-on-primary-fixed: #2a1700;
+  --color-on-secondary-fixed: #001f26;
+  --color-on-background: #dae2fd;
+  --color-tertiary-fixed-dim: #4edea3;
+  --color-on-primary-container: #613b00;
+  --color-inverse-on-surface: #283044;
+  --color-on-error: #690005;
+  --color-background: #0b1326;
+  --color-on-secondary-container: #00424e;
+  --color-error: #ffb4ab;
+  --color-secondary-container: #03b5d3;
+  --color-surface-dim: #0b1326;
+  --color-on-secondary-fixed-variant: #004e5c;
+  --color-tertiary-container: #30c88f;
+  --color-surface-container-lowest: #060e20;
+  --color-outline: #a08e7a;
+  --color-on-primary: #472a00;
+  --color-on-tertiary-fixed-variant: #005236;
+  --color-outline-variant: #534434;
+  --color-on-secondary: #003640;
+  --color-inverse-surface: #dae2fd;
+  --color-on-tertiary: #003824;
+
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Chivo", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 0.75rem;
+  --spacing-space-lg: 1rem;
+  --spacing-space-xl: 1.5rem;
+  --spacing-gutter: 0.75rem;
+  --spacing-margin: 1rem;
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #0b1326;
+    color: #dae2fd;
+  }
+  body {
+    overscroll-behavior: none;
+    font-family: "Chivo", sans-serif;
+  }
+}
+
+/* Stitch Typography Utilities */
+.font-headline-lg, .font-headline-md, .font-headline-sm, .font-headline-lg-mobile {
+  font-family: "Space Grotesk", sans-serif;
+}
+.font-body-lg, .font-body-md, .font-body-sm {
+  font-family: "Chivo", sans-serif;
+}
+.font-label-lg, .font-label-md, .font-label-sm {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-headline-lg { font-size: 32px; line-height: 38px; font-weight: 700; }
+.text-headline-md { font-size: 22px; line-height: 28px; font-weight: 600; }
+.text-headline-sm { font-size: 18px; line-height: 24px; font-weight: 600; }
+.text-headline-lg-mobile { font-size: 26px; line-height: 32px; font-weight: 700; }
+.text-body-lg { font-size: 16px; line-height: 24px; font-weight: 400; }
+.text-body-md { font-size: 14px; line-height: 20px; font-weight: 400; }
+.text-body-sm { font-size: 12px; line-height: 16px; font-weight: 400; }
+.text-label-lg { font-size: 14px; line-height: 18px; font-weight: 600; }
+.text-label-md { font-size: 12px; line-height: 16px; font-weight: 500; }
+.text-label-sm { font-size: 10px; line-height: 14px; font-weight: 500; }
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim industrial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060e20;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d3449;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4cd7f6;
+}
+
+/* Custom Range Slider Thumbs for Pitch Tuner */
+input[type="range"].tuner-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #4cd7f6;
+  border: 1px solid #003640;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(76, 215, 246, 0.4);
+}
+input[type="range"].tuner-slider-amber::-webkit-slider-thumb {
+  background: #f59e0b;
+  border: 1px solid #472a00;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.4);
+}
